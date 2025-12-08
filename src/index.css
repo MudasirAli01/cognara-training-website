@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Cognara Brand Colors */
+:root {
+  --cognara-dark-blue: #0E1A2A;
+  --cognara-blue: #36608F;
+  --cognara-azure: #3793BE;
+  --soft-light-blue: #E4E7EF;
+  --white: #FFFFFF;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    @apply bg-[#0E1A2A] text-white;
+  }
+  
+  /* Typography Hierarchy */
+  h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1.2;
+    color: var(--white);
+  }
+  
+  h2 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.3;
+    color: var(--white);
+  }
+  
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: clamp(20px, 3vw, 28px);
+    line-height: 1.4;
+    color: var(--white);
+  }
+  
+  p {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: clamp(16px, 2vw, 18px);
+    line-height: 1.6;
+  }
+  
+  .text-small {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
