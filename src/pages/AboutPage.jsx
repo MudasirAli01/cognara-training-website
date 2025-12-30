@@ -1,225 +1,296 @@
-import React, { useEffect, useState } from 'react';
-import Navbar from '../Sloara/components/Header';
-import Footer from '../Sloara/components/Footer';
+import React, { useEffect, useState, useRef } from 'react';
+import Navbar from '../Cognara_components/components/Header';
+import Footer from '../Cognara_components/components/Footer';
+import { Lightbulb, Users, Globe, Target, Heart } from 'lucide-react';
+import teamImage from '../assets/8fb4a9ae-63ac-409d-ac08-c2948b52e64a.jpg';
 
 export default function AboutPage() {
   const [isVisible, setIsVisible] = useState(false);
+  const [missionVisible, setMissionVisible] = useState(false);
+  const [valuesVisible, setValuesVisible] = useState(false);
+  
+  const missionRef = useRef(null);
+  const valuesRef = useRef(null);
 
   useEffect(() => {
-    setIsVisible(true);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const element = document.getElementById("about-section");
+    if (element) {
+      observer.observe(element);
+    }
+
+    return () => {
+      if (element) {
+        observer.unobserve(element);
+      }
+    };
   }, []);
 
-  const values = [
-    {
-      title: "Innovation",
-      description: "Using AI, VR, and immersive tools to change how training is delivered"
-    },
-    {
-      title: "Accessibility",
-      description: "Ensuring knowledge is available to all professionals, regardless of background"
-    },
-    {
-      title: "Social Impact",
-      description: "Creating programs that give back, both in Australia and abroad"
+  useEffect(() => {
+    const observerMission = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setMissionVisible(true);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    if (missionRef.current) {
+      observerMission.observe(missionRef.current);
     }
-  ];
+
+    return () => {
+      if (missionRef.current) {
+        observerMission.unobserve(missionRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const observerValues = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setValuesVisible(true);
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    if (valuesRef.current) {
+      observerValues.observe(valuesRef.current);
+    }
+
+    return () => {
+      if (valuesRef.current) {
+        observerValues.unobserve(valuesRef.current);
+      }
+    };
+  }, []);
 
   return (
     <>
       <Navbar />
-      <section className="min-h-screen bg-white py-16 sm:py-20 px-4 sm:px-6 lg:px-12" style={{ fontFamily: "'DM Sans', sans-serif" }}>
-        <div className="max-w-7xl mx-auto">
+      
+      {/* Hero Section with Background Image */}
+      <section 
+        id="about-section"
+        className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 lg:px-20 overflow-hidden" 
+        style={{ 
+          fontFamily: "'DM Sans', sans-serif",
+          background: 'linear-gradient(135deg, #FAF8F3 0%, #F5F3EE 50%, #FAF8F3 100%)'
+        }}
+      >
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[#3793BE] opacity-5 rounded-full blur-3xl"></div>
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#0A2647] opacity-5 rounded-full blur-3xl"></div>
+
+        <div className="relative z-10 max-w-7xl mx-auto">
           {/* Main Heading */}
-          <div className={`mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <h1 
-              className="font-extrabold mb-4 text-[#0E1A2A]"
-              style={{ 
-                fontSize: 'clamp(48px, 8vw, 72px)', 
-                fontFamily: "'DM Sans', sans-serif",
-                letterSpacing: '-0.02em',
-                lineHeight: '1.1'
-              }}
+          <div className={`text-center mb-16 transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+            <h2 
+              className="font-bold text-[#0A2647] mb-6"
+              style={{ fontSize: 'clamp(40px, 6vw, 56px)', fontFamily: "'DM Sans', sans-serif" }}
             >
-              About Cognara Training
-            </h1>
-            
+              Innovation, Accessibility, Impact
+            </h2>
             <p 
-              className="text-[#36608F] font-semibold mb-8"
-              style={{ fontSize: 'clamp(20px, 2.5vw, 24px)', fontFamily: "'DM Sans', sans-serif" }}
+              className="text-[#5A6C7D] leading-relaxed max-w-4xl mx-auto"
+              style={{ fontSize: 'clamp(17px, 2.2vw, 20px)', fontFamily: "'DM Sans', sans-serif", lineHeight: '1.8' }}
             >
-              Training's complicated. We're not.
+              Cognara Training was founded on a simple belief: that legal and professional knowledge should be accessible to everyone. By blending expert insights with emerging technologies, we create training solutions that are practical, engaging, and socially responsible.
             </p>
           </div>
 
-          {/* About Section with Image */}
-          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 mb-20 items-center transition-all duration-1000 delay-200 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            {/* Image Side */}
-            <div className="relative">
-              <div className="relative overflow-hidden rounded-2xl" style={{ aspectRatio: '4/5', minHeight: '500px' }}>
-                {/* Placeholder Image with Brand Colors */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#36608F] via-[#3793BE] to-[#0E1A2A] flex items-center justify-center">
-                  <svg className="w-full h-full" viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    {/* Abstract professional training illustration */}
-                    <circle cx="200" cy="150" r="80" fill="#3793BE" opacity="0.3"/>
-                    <rect x="120" y="250" width="160" height="120" rx="10" fill="#36608F" opacity="0.4"/>
-                    <path d="M150 300 L200 270 L250 300 L200 330 Z" fill="#E4E7EF" opacity="0.8"/>
-                    <circle cx="150" cy="350" r="20" fill="#3793BE"/>
-                    <circle cx="250" cy="350" r="20" fill="#3793BE"/>
-                  </svg>
+          {/* Hero Image with Overlay Icons */}
+          <div className={`relative mb-20 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}>
+            <div className="relative rounded-3xl overflow-hidden shadow-2xl">
+              <img 
+                src={teamImage}
+                alt="Professional team collaboration" 
+                className="w-full h-[400px] sm:h-[500px] object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0A2647]/80 via-[#0A2647]/40 to-transparent"></div>
+              
+              {/* Floating Value Icons */}
+              <div className="absolute inset-0 flex items-center justify-center gap-12 sm:gap-20">
+                <div className="text-center transform hover:scale-110 transition-transform duration-300">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 mx-auto shadow-xl">
+                    <Lightbulb className="w-8 h-8 sm:w-10 sm:h-10 text-[#3793BE]" />
+                  </div>
+                  <p className="text-white font-semibold text-sm sm:text-base">Innovation</p>
                 </div>
                 
-                {/* Decorative Shape Overlay (Brand Blue) */}
-                <div className="absolute bottom-0 left-0 w-64 h-64 bg-gradient-to-tr from-[#36608F] to-[#3793BE] rounded-t-full opacity-80" style={{ transform: 'translate(-20%, 20%) scale(1.5)' }}></div>
-              </div>
-            </div>
-
-            {/* Content Side */}
-            <div>
-              <h2 
-                className="font-extrabold mb-6 text-[#0E1A2A]"
-                style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontFamily: "'DM Sans', sans-serif", letterSpacing: '-0.01em' }}
-              >
-                Our Story
-              </h2>
-              <p 
-                className="text-[#0E1A2A] leading-relaxed mb-6"
-                style={{ fontSize: 'clamp(18px, 2.2vw, 22px)', fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Cognara Training is both a <span className="font-bold text-[#36608F]">professional training platform</span> and a <span className="font-bold text-[#36608F]">learning consultancy</span>, built to simplify workplace education and support businesses doing real work.
-              </p>
-              
-              <p 
-                className="text-[#0E1A2A] leading-relaxed mb-6"
-                style={{ fontSize: 'clamp(18px, 2.2vw, 22px)', fontFamily: "'DM Sans', sans-serif" }}
-              >
-                We combine expert consultants with easy-to-use technology, giving teams the confidence to manage training and development without the overwhelm.
-              </p>
-              
-              <p 
-                className="text-[#0E1A2A] leading-relaxed"
-                style={{ fontSize: 'clamp(18px, 2.2vw, 22px)', fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Whether you're in the office or working remotely, we help make learning part of how you work, not a barrier to getting work done.
-              </p>
-            </div>
-          </div>
-
-          {/* Mission & Vision Split Section */}
-          <div className={`grid grid-cols-1 lg:grid-cols-2 gap-0 mb-20 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            {/* Mission - Dark Background */}
-            <div className="bg-[#0E1A2A] p-8 sm:p-12 lg:p-16 relative overflow-hidden">
-              {/* Background Image Placeholder */}
-              <div className="absolute inset-0 opacity-10">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#36608F]/20 to-[#3793BE]/20">
-                  <svg className="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="200" cy="200" r="150" stroke="#3793BE" strokeWidth="2" opacity="0.3"/>
-                    <circle cx="200" cy="200" r="100" stroke="#36608F" strokeWidth="2" opacity="0.3"/>
-                    <circle cx="200" cy="200" r="50" fill="#3793BE" opacity="0.2"/>
-                  </svg>
+                <div className="text-center transform hover:scale-110 transition-transform duration-300">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 mx-auto shadow-xl">
+                    <Heart className="w-8 h-8 sm:w-10 sm:h-10 text-[#3793BE]" />
+                  </div>
+                  <p className="text-white font-semibold text-sm sm:text-base">Accessibility</p>
                 </div>
-              </div>
-              
-              <div className="relative z-10">
-                <h2 
-                  className="font-extrabold mb-4 text-white"
-                  style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontFamily: "'DM Sans', sans-serif", letterSpacing: '-0.01em' }}
-                >
-                  Our Mission
-                </h2>
-                <p 
-                  className="text-[#3793BE] font-semibold mb-6"
-                  style={{ fontSize: 'clamp(18px, 2.2vw, 22px)', fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Training simplified for every business.
-                </p>
-                <p 
-                  className="text-white leading-relaxed"
-                  style={{ fontSize: 'clamp(16px, 2vw, 20px)', fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  To make legal and professional development accessible across industries through innovative technology and expert knowledge.
-                </p>
-              </div>
-            </div>
-
-            {/* Vision - Light Background */}
-            <div className="bg-white p-8 sm:p-12 lg:p-16 border-l-0 lg:border-l-2 border-[#E4E7EF] relative overflow-hidden">
-              {/* Background Image Placeholder */}
-              <div className="absolute inset-0 opacity-5">
-                <div className="absolute inset-0 bg-gradient-to-br from-[#36608F]/10 to-[#3793BE]/10">
-                  <svg className="w-full h-full" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="100" y="100" width="200" height="200" rx="20" stroke="#36608F" strokeWidth="2" opacity="0.3"/>
-                    <path d="M150 200 L200 150 L250 200 L200 250 Z" fill="#3793BE" opacity="0.2"/>
-                  </svg>
+                
+                <div className="text-center transform hover:scale-110 transition-transform duration-300">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 bg-white/90 backdrop-blur-sm rounded-full flex items-center justify-center mb-3 mx-auto shadow-xl">
+                    <Globe className="w-8 h-8 sm:w-10 sm:h-10 text-[#3793BE]" />
+                  </div>
+                  <p className="text-white font-semibold text-sm sm:text-base">Impact</p>
                 </div>
-              </div>
-              
-              <div className="relative z-10">
-                <h2 
-                  className="font-extrabold mb-4 text-[#0E1A2A]"
-                  style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontFamily: "'DM Sans', sans-serif", letterSpacing: '-0.01em' }}
-                >
-                  Our Vision
-                </h2>
-                <p 
-                  className="text-[#36608F] font-semibold mb-6"
-                  style={{ fontSize: 'clamp(18px, 2.2vw, 22px)', fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  Smarter workplaces. Stronger teams. Zero barriers.
-                </p>
-                <p 
-                  className="text-[#0E1A2A] leading-relaxed"
-                  style={{ fontSize: 'clamp(16px, 2vw, 20px)', fontFamily: "'DM Sans', sans-serif" }}
-                >
-                  We envision a world where professional development is accessible, engaging, and effective for everyone, regardless of their background or location.
-                </p>
               </div>
             </div>
           </div>
 
-          {/* Values Section with Images */}
-          <div className={`mb-16 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
-            <h2 
-              className="font-extrabold mb-12 text-[#0E1A2A] text-center"
-              style={{ fontSize: 'clamp(32px, 5vw, 48px)', fontFamily: "'DM Sans', sans-serif", letterSpacing: '-0.01em' }}
+          {/* Mission Section */}
+          <div 
+            ref={missionRef}
+            className={`mb-20 transition-all duration-1000 ${missionVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              {/* Mission Image */}
+              <div className="order-2 lg:order-1">
+                <div className="relative rounded-2xl overflow-hidden shadow-xl">
+                  <img 
+                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" 
+                    alt="Team mission" 
+                    className="w-full h-[350px] object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#3793BE]/20 to-[#0A2647]/20"></div>
+                </div>
+              </div>
+
+              {/* Mission Content */}
+              <div className="order-1 lg:order-2">
+                <div className="bg-white rounded-2xl p-8 sm:p-10 shadow-lg border border-gray-100">
+                  <div className="flex items-center mb-6">
+                    <div className="w-14 h-14 bg-[#3793BE] bg-opacity-10 rounded-xl flex items-center justify-center mr-4">
+                      <Target className="w-8 h-8 text-[#3793BE]" />
+                    </div>
+                    <h3 
+                      className="font-bold text-[#0A2647]"
+                      style={{ fontSize: 'clamp(28px, 4vw, 36px)', fontFamily: "'DM Sans', sans-serif" }}
+                    >
+                      Our Mission
+                    </h3>
+                  </div>
+                  <p 
+                    className="text-[#5A6C7D] leading-relaxed"
+                    style={{ fontSize: 'clamp(16px, 2vw, 19px)', fontFamily: "'DM Sans', sans-serif", lineHeight: '1.8' }}
+                  >
+                    To make legal and professional development accessible across industries through innovative technology and expert knowledge.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Our Values Section */}
+          <div 
+            ref={valuesRef}
+            className={`transition-all duration-1000 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}
+          >
+            <h3 
+              className="font-bold text-[#0A2647] text-center mb-12"
+              style={{ fontSize: 'clamp(32px, 5vw, 44px)', fontFamily: "'DM Sans', sans-serif" }}
             >
               Our Values
-            </h2>
-            
+            </h3>
+
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {values.map((value, index) => (
-                <div
-                  key={index}
-                  className="relative group"
-                >
-                  {/* Image Container */}
-                  <div className="relative mb-6 overflow-hidden rounded-xl" style={{ aspectRatio: '16/10', minHeight: '200px' }}>
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#36608F] via-[#3793BE] to-[#0E1A2A] flex items-center justify-center">
-                      <svg className="w-full h-full" viewBox="0 0 400 250" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="200" cy="125" r="60" fill="#3793BE" opacity="0.4"/>
-                        <rect x="150" y="100" width="100" height="50" rx="5" fill="#36608F" opacity="0.3"/>
-                        <path d="M170 125 L200 105 L230 125 L200 145 Z" fill="#E4E7EF" opacity="0.6"/>
-                      </svg>
+              {/* Innovation Value */}
+              <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-200`}>
+                <div className="relative mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" 
+                    alt="Innovation in technology" 
+                    className="w-full h-48 object-cover rounded-xl"
+                  />
+                  <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                    <div className="w-14 h-14 bg-[#3793BE] rounded-xl flex items-center justify-center shadow-lg">
+                      <Lightbulb className="w-8 h-8 text-white" />
                     </div>
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0E1A2A]/60 to-transparent"></div>
-                  </div>
-                  
-                  {/* Content */}
-                  <div className="border-l-4 border-[#36608F] pl-4">
-                    <h3 
-                      className="font-bold mb-2 text-[#0E1A2A]"
-                      style={{ fontSize: 'clamp(24px, 3vw, 32px)', fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {value.title}
-                    </h3>
-                    <p 
-                      className="text-[#36608F] leading-relaxed"
-                      style={{ fontSize: 'clamp(16px, 2vw, 20px)', fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {value.description}
-                    </p>
                   </div>
                 </div>
-              ))}
+                <h4 
+                  className="font-bold text-[#0A2647] mb-3 mt-8 text-center"
+                  style={{ fontSize: 'clamp(22px, 3vw, 26px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Innovation
+                </h4>
+                <p 
+                  className="text-[#5A6C7D] text-center leading-relaxed"
+                  style={{ fontSize: 'clamp(15px, 1.8vw, 17px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Using AI, VR, and immersive tools to change how training is delivered
+                </p>
+              </div>
+
+              {/* Accessibility Value */}
+              <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-400`}>
+                <div className="relative mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=80" 
+                    alt="Accessibility and inclusion" 
+                    className="w-full h-48 object-cover rounded-xl"
+                  />
+                  <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                    <div className="w-14 h-14 bg-[#3793BE] rounded-xl flex items-center justify-center shadow-lg">
+                      <Heart className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
+                </div>
+                <h4 
+                  className="font-bold text-[#0A2647] mb-3 mt-8 text-center"
+                  style={{ fontSize: 'clamp(22px, 3vw, 26px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Accessibility
+                </h4>
+                <p 
+                  className="text-[#5A6C7D] text-center leading-relaxed"
+                  style={{ fontSize: 'clamp(15px, 1.8vw, 17px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Ensuring knowledge is available to all professionals, regardless of background
+                </p>
+              </div>
+
+              {/* Social Impact Value */}
+              <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-600`}>
+                <div className="relative mb-6">
+                  <img 
+                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80" 
+                    alt="Global social impact" 
+                    className="w-full h-48 object-cover rounded-xl"
+                  />
+                  <div className="absolute -bottom-6 left-1/2 transform -translate-x-1/2">
+                    <div className="w-14 h-14 bg-[#3793BE] rounded-xl flex items-center justify-center shadow-lg">
+                      <Globe className="w-8 h-8 text-white" />
+                    </div>
+                  </div>
+                </div>
+                <h4 
+                  className="font-bold text-[#0A2647] mb-3 mt-8 text-center"
+                  style={{ fontSize: 'clamp(22px, 3vw, 26px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Social Impact
+                </h4>
+                <p 
+                  className="text-[#5A6C7D] text-center leading-relaxed"
+                  style={{ fontSize: 'clamp(15px, 1.8vw, 17px)', fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  Creating programs that give back, both in Australia and abroad
+                </p>
+              </div>
             </div>
           </div>
         </div>

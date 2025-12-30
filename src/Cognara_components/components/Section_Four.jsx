@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Carousel } from 'react-responsive-carousel';
 import "react-responsive-carousel/lib/styles/carousel.min.css";
 import { Search, Target, Rocket, BarChart } from "lucide-react";
@@ -15,6 +15,31 @@ export function Section_Four() {
   // Modal state
   const [modalOpen, setModalOpen] = useState(false);
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setIsVisible(true);
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => {
+      if (sectionRef.current) {
+        observer.unobserve(sectionRef.current);
+      }
+    };
+  }, []);
 
   // Carousel dummy data (AI related)
   const carouselSlides = [
@@ -78,15 +103,7 @@ export function Section_Four() {
       title: "Real Estate Agency",
       desc: "Automated lead qualification system that pre-screens potential buyers and books property viewings automatically.",
       quote: "+40% more booked property viewings with AI email automation",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
-    },
-    {
-      tag: "Automotive",
-      tagColor: "bg-red-500",
-      title: "Automotive Garage",
-      desc: "AI-powered service agent handles appointment scheduling, inquiries, and follow-ups 24/7.",
-      quote: "Reduced phone calls by 60% while increasing appointment bookings by 35%",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
+      img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
     },
     {
       tag: "E-Commerce",
@@ -94,150 +111,104 @@ export function Section_Four() {
       title: "E-Commerce Store",
       desc: "Customer support system that handles returns, product questions, and escalations automatically.",
       quote: "90% of customer inquiries resolved automatically, 24/7 support coverage",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
+      img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
     },
     {
-      tag: "Consulting",
-      tagColor: "bg-purple-400",
-      title: "Business Consulting Firm",
-      desc: "Automated lead nurturing sequences and onboarding workflows streamline client acquisition.",
-      quote: "3x increase in qualified leads and 50% faster client onboarding process",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
-    },
-    {
-      tag: "SaaS",
-      tagColor: "bg-indigo-500",
-      title: "SaaS Platform",
-      desc: "Smart onboarding assistant guides new users, provides contextual help, and reduces support issues.",
-      quote: "85% reduction in support tickets and 40% improvement in user activation",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
-    },
-    {
-      tag: "Logistics",
-      tagColor: "bg-orange-500",
-      title: "Logistics Company",
-      desc: "Proactive shipment tracking updates customers on status and delivery scheduling.",
-      quote: "Eliminated 70% of 'Where is my package?' calls and improved customer satisfaction by 45%",
-      img: "https://images.pexels.com/photos/8386440/pexels-photo-8386440.jpeg?_gl=1*1kncmse*_ga*MTA1MzE1NDgxNC4xNzU4OTIwMjg1*_ga_8JE65Q40S6*czE3NTg5MjAyODUkbzEkZzEkdDE3NTg5MjAyOTAkajU1JGwwJGgw",
+      tag: "Coming Soon",
+      tagColor: "bg-[#3793BE]",
+      title: "Apprentice Project - AppM8",
+      desc: "A hands-free, voice-enabled assistant for apprentices in the trades.",
+      quote: "Real-time problem solving on site",
+      img: null,
+      comingSoon: true,
+      features: [
+        "Real-time problem solving on site",
+        "Trade specific guidance (carpentry, electrical, plumbing)",
+        "Australian standards compliance"
+      ]
     },
   ];
 
   return (
-  <section className="relative bg-[#0E1A2A] py-6 sm:py-10 md:py-16 px-2 sm:px-4 md:px-8 lg:px-20 overflow-hidden" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+  <section ref={sectionRef} className="relative bg-[#0E1A2A] py-6 sm:py-10 md:py-16 px-2 sm:px-4 md:px-8 lg:px-20 overflow-hidden" style={{ fontFamily: "'DM Sans', sans-serif" }}>
     {/* Glowing blue circles background */}
     <div className="absolute top-10 left-10 w-32 h-32 rounded-full opacity-20 blur-2xl z-0" style={{ backgroundColor: '#36608F' }}></div>
     <div className="absolute top-1/2 left-1/4 w-16 h-16 rounded-full opacity-25 blur-xl z-0" style={{ backgroundColor: '#3793BE' }}></div>
     <div className="absolute bottom-10 right-20 w-24 h-24 rounded-full opacity-15 blur-2xl z-0" style={{ backgroundColor: '#36608F' }}></div>
     <div className="absolute top-1/3 right-1/4 w-20 h-20 rounded-full opacity-20 blur-xl z-0" style={{ backgroundColor: '#3793BE' }}></div>
     <div className="absolute bottom-1/4 left-1/3 w-12 h-12 rounded-full opacity-25 blur-lg z-0" style={{ backgroundColor: '#36608F' }}></div>
-  {/* Removed accent shapes for pure black background */}
-      {/* 4-Step Method */}
-      <div className="text-center mb-6 sm:mb-10 md:mb-16">
-        <h2 className="font-semibold text-[#FFFFFF]" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontFamily: "'DM Sans', sans-serif" }}>Our 4-Step Method</h2>
-        <p className="text-[#E4E7EF] mt-1 sm:mt-2 text-small" style={{ fontFamily: "'DM Sans', sans-serif" }}>From understanding to implementation - your path to intelligent automation</p>
-      </div>
-
-  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 md:gap-8 mb-8 sm:mb-10 md:mb-20">
-        {steps.map((step, index) => (
-          <div 
-            key={index} 
-            className="card-hover-step text-center p-4 sm:p-6 rounded-2xl bg-[#000000] border-2 transition-all duration-500 ease-in-out relative overflow-hidden group"
-            style={{ 
-              borderColor: '#1a1a1a',
-              fontFamily: "'DM Sans', sans-serif"
-            }}
-          >
-            {/* Animated background gradient */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10"></div>
-            
-            {/* Shine effect */}
-            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent"></div>
-            
-            <div className="relative z-10">
-              <div
-                className="w-10 h-10 sm:w-14 sm:h-14 flex items-center justify-center rounded-full mx-auto mb-2 sm:mb-4 bg-gradient-to-br from-cyan-400 to-blue-500 group-hover:scale-110 group-hover:shadow-lg group-hover:shadow-cyan-500/50 transition-all duration-300"
-              >
-                {step.icon}
-              </div>
-              <h3 className="font-medium text-white mb-1 sm:mb-2 group-hover:text-cyan-300 transition-colors duration-300" style={{ fontSize: 'clamp(20px, 3vw, 28px)', fontFamily: "'DM Sans', sans-serif" }}>
-                {step.title}
-              </h3>
-              <p className="text-[#E4E7EF] text-small group-hover:text-[#FFFFFF] transition-colors duration-300" style={{ fontFamily: "'DM Sans', sans-serif" }}>{step.desc}</p>
-            </div>
-            
-            {/* Glowing border effect */}
-            <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ boxShadow: '0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2), inset 0 0 20px rgba(6, 182, 212, 0.1)' }}></div>
-          </div>
-        ))}
-      </div>
-      
-      <style>{`
-        .card-hover-step:hover {
-          transform: scale(1.05) translateY(-8px);
-          border-color: #06B6D4;
-          box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.2);
-        }
-        .card-hover-step {
-          animation: pulseGlow 3s ease-in-out infinite;
-        }
-      `}</style>
+      {/* Removed accent shapes for pure black background */}
 
       {/* Real Case Studies */}
-      <div className="text-center mb-6 sm:mb-8 md:mb-12">
+      <div className={`text-center mb-6 sm:mb-8 md:mb-12 transition-all duration-1000 delay-400 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         <h2 className="font-semibold text-[#FFFFFF]" style={{ fontSize: 'clamp(28px, 4vw, 40px)', fontFamily: "'DM Sans', sans-serif" }}>Real Case Studies</h2>
         <p className="text-[#E4E7EF] mt-1 sm:mt-2 text-small" style={{ fontFamily: "'DM Sans', sans-serif" }}>Proven Results Across Industries</p>
       </div>
 
-  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8">
+  <div className={`grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6 md:gap-8 transition-all duration-1000 delay-600 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
         {cases.map((item, index) => (
           <div
             key={index}
-            className="card-hover-case bg-[#000000] rounded-2xl shadow-lg overflow-hidden border-2 transition-all duration-500 relative flex flex-col group"
-            style={{ borderColor: '#1a1a1a' }}
+            className="card-hover-case bg-white rounded-xl shadow-lg overflow-hidden border-2 border-gray-200 hover:border-[#7DCEF0] transition-all duration-300 relative flex flex-col group hover:shadow-2xl"
           >
-            {/* Animated background gradient */}
-            <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-cyan-500/10 via-blue-500/10 to-purple-500/10 z-0"></div>
+            {item.comingSoon ? (
+              <div className="relative overflow-hidden bg-black h-24 sm:h-32 md:h-48 flex items-center justify-center">
+                <h3 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white">Coming Soon</h3>
+              </div>
+            ) : (
+              <div className="relative overflow-hidden">
+                <img
+                  src={item.img}
+                  alt={item.title}
+                  className="w-full h-24 sm:h-32 md:h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#0A2647]/80 to-transparent"></div>
+              </div>
+            )}
             
-            {/* Shine effect */}
-            <div className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 bg-gradient-to-r from-transparent via-white/10 to-transparent z-0"></div>
-            
-            <div className="relative group-img overflow-hidden">
-              <img
-                src={item.img}
-                alt={item.title}
-                className="w-full h-24 sm:h-32 md:h-40 object-cover transition-transform duration-500 group-hover:scale-110 group-hover:brightness-125"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-            </div>
             <div
-              className="p-2 sm:p-4 md:p-6 cursor-pointer flex-1 flex flex-col justify-center relative z-10"
+              className="p-4 sm:p-5 md:p-6 cursor-pointer flex-1 flex flex-col relative bg-white"
               onClick={() => { setSelectedIndex(index); setModalOpen(true); }}
             >
               <span
-                className="text-[#FFFFFF] text-xs sm:text-sm px-2 sm:px-3 py-1 rounded-full font-semibold mb-1 sm:mb-2 inline-block bg-gradient-to-r from-cyan-500 to-blue-500 group-hover:from-cyan-400 group-hover:to-blue-400 transition-all duration-300 shadow-lg shadow-cyan-500/50"
+                className="text-white text-xs sm:text-sm px-3 py-1.5 rounded-lg font-semibold mb-3 inline-block w-fit bg-[#3793BE]"
                 style={{ fontFamily: "'DM Sans', sans-serif" }}
               >
                 {item.tag}
               </span>
-              <h3 className="font-medium mt-2 sm:mt-4 mb-1 sm:mb-2 text-[#FFFFFF] group-hover:text-cyan-300 transition-colors duration-300" style={{ fontSize: 'clamp(20px, 3vw, 28px)', fontFamily: "'DM Sans', sans-serif" }}>{item.title}</h3>
-              <p className="text-cyan-400 font-medium text-small mb-2 sm:mb-3 group-hover:text-cyan-300 transition-colors duration-300" style={{ fontFamily: "'DM Sans', sans-serif" }}>{item.quote}</p>
-              <p className="text-[#E4E7EF] text-small group-hover:text-[#FFFFFF] transition-colors duration-300" style={{ fontFamily: "'DM Sans', sans-serif" }}>{item.desc}</p>
+              
+              <h3 className="font-bold mb-2 text-[#0A2647]" style={{ fontSize: 'clamp(18px, 3vw, 24px)', fontFamily: "'DM Sans', sans-serif", lineHeight: '1.3' }}>
+                {item.title}
+              </h3>
+              
+              <p className="text-[#3793BE] font-semibold text-sm mb-3 leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                "{item.quote}"
+              </p>
+              
+              <p className="text-gray-600 text-sm leading-relaxed" style={{ fontFamily: "'DM Sans', sans-serif" }}>
+                {item.desc}
+              </p>
+              
+              <div className="mt-4 flex items-center gap-2 text-[#3793BE] font-medium text-sm group-hover:gap-3 transition-all duration-300">
+                <span>Learn more</span>
+                <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
             </div>
             
-            {/* Glowing border effect */}
-            <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" style={{ boxShadow: '0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2), inset 0 0 20px rgba(6, 182, 212, 0.1)' }}></div>
+            <div className="absolute bottom-0 left-0 h-1 w-0 bg-gradient-to-r from-[#3793BE] to-[#36608F] group-hover:w-full transition-all duration-500"></div>
           </div>
         ))}
       </div>
       
       <style>{`
-        .card-hover-case:hover {
-          transform: scale(1.05) translateY(-8px);
-          border-color: #06B6D4;
-          box-shadow: 0 20px 40px rgba(6, 182, 212, 0.3), 0 0 60px rgba(6, 182, 212, 0.2);
-        }
         .card-hover-case {
-          animation: pulseGlow 3s ease-in-out infinite;
+          transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card-hover-case:hover {
+          transform: translateY(-8px);
         }
       `}</style>
 

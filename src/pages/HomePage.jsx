@@ -1,6 +1,6 @@
 import React from 'react';
-import Main_Layout from '../Sloara/components/Main_Layout';
-import Footer from '../Sloara/components/Footer';
+import Main_Layout from '../Cognara_components/components/Main_Layout';
+import Footer from '../Cognara_components/components/Footer';
 
 export default function HomePage() {
   return (
