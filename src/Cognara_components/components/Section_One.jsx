@@ -72,7 +72,7 @@ export default function Section_One() {
               <button 
                 onClick={() => {
                   if (window.Calendly) {
-                    window.Calendly.initPopupWidget({ url: 'https://calendly.com/cognaratraining' });
+                    window.Calendly.initPopupWidget({ url: 'https://calendly.com/mudasirali-cognaratraining' });
                   } else {
                     alert('Calendly is loading, please try again in a moment.');
                   }

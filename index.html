@@ -190,6 +190,85 @@
       /* Inside a bot (white) bubble, keep button blue */
       .cog-msg.bot .cog-link-btn { color: #fff !important; }
 
+      /* Suggestions area */
+      #cog-chat-suggestions {
+        display: flex;
+        gap: 8px;
+        padding: 0;
+        overflow-x: auto;
+        background: #f7f8fc;
+        flex-shrink: 0;
+        scrollbar-width: none; /* Firefox */
+        transition: padding 0.2s ease;
+      }
+      #cog-chat-suggestions:not(:empty) {
+        padding: 8px 12px;
+        border-top: 1px solid #e8eaf0;
+      }
+      #cog-chat-suggestions::-webkit-scrollbar {
+        display: none; /* WebKit */
+      }
+      .cog-suggest-chip {
+        background: #ffffff;
+        color: #3793be;
+        border: 1.5px solid #3793be;
+        border-radius: 18px;
+        padding: 6px 12px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 0.2s ease;
+        box-shadow: 0 1px 3px rgba(55,147,190,0.1);
+        font-family: 'DM Sans', sans-serif;
+      }
+      .cog-suggest-chip:hover {
+        background: #3793be;
+        color: #ffffff;
+        transform: translateY(-1px);
+        box-shadow: 0 3px 8px rgba(55,147,190,0.2);
+      }
+      .cog-suggest-chip:active {
+        transform: scale(0.95);
+      }
+
+      /* Table styles inside bot replies */
+      .cog-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        margin: 8px 0;
+        border: 1px solid #e8eaf0;
+        border-radius: 8px;
+        background: #ffffff;
+      }
+      .cog-msg-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 13px;
+        font-family: 'DM Sans', sans-serif;
+      }
+      .cog-msg-table th {
+        background-color: #f0f4f9;
+        color: #1a1a2e;
+        font-weight: 700;
+        padding: 8px 10px;
+        border-bottom: 2px solid #d0e2f0;
+      }
+      .cog-msg-table td {
+        padding: 8px 10px;
+        border-bottom: 1px solid #e8eaf0;
+        color: #2c3e50;
+        line-height: 1.5;
+        vertical-align: top;
+      }
+      .cog-msg-table tr:last-child td {
+        border-bottom: none;
+      }
+      .cog-msg-table tr:nth-child(even) {
+        background-color: #f7f9fc;
+      }
+
       /* Input bar */
       #cog-chat-footer {
         display: flex;
@@ -306,7 +385,6 @@
             <h3>Cognara Assistant 🤖</h3>
             <p>Ask me about courses or book a session!</p>
           </div>
-          <button id="cog-chat-close" aria-label="Close chat">✕</button>
         </div>
 
         <!-- Messages -->
@@ -318,6 +396,9 @@
             <div class="cog-dot"></div>
           </div>
         </div>
+
+        <!-- Suggestion Chips -->
+        <div id="cog-chat-suggestions"></div>
 
         <!-- Input bar -->
         <div id="cog-chat-footer">
@@ -361,13 +442,62 @@
 
       const toggle   = document.getElementById('cog-chat-toggle');
       const window_  = document.getElementById('cog-chat-window');
-      const closeBtn = document.getElementById('cog-chat-close');
       const input    = document.getElementById('cog-chat-input');
       const sendBtn  = document.getElementById('cog-chat-send');
       const messages = document.getElementById('cog-chat-messages');
       const typing   = document.getElementById('cog-typing');
+      const suggestionsContainer = document.getElementById('cog-chat-suggestions');
 
       let isOpen = false;
+
+      // ── Suggestion Chips Setup ─────────────────────────────────────
+      const INITIAL_SUGGESTIONS = [
+        { label: '📚 Show all courses', query: 'Show me the whole courses' },
+        { label: '📅 Book a meeting', query: 'I want to book a meeting' },
+        { label: '⚡ AI Literacy', query: 'Tell me about the AI Literacy course' },
+        { label: '⚖️ Contract Law Essentials', query: 'Tell me about the Contract Law Essentials course' }
+      ];
+
+      const COURSE_SUGGESTIONS = [
+        { label: '⚖️ Contract Law Essentials', query: 'Contract Law Essentials (2 days course)' },
+        { label: '👥 Industrial Relations Law', query: 'Industrial Relations Law for HR (2 Day Course)' },
+        { label: '🧠 AI for HR', query: 'AI for HR (1 Day Course)' },
+        { label: '⚡ AI Literacy', query: 'AI Literacy' }
+      ];
+
+      function renderSuggestions(list) {
+        suggestionsContainer.innerHTML = '';
+        list.forEach(item => {
+          const btn = document.createElement('button');
+          btn.className = 'cog-suggest-chip';
+          btn.textContent = item.label;
+          btn.onclick = () => {
+            input.value = item.query;
+            sendCogMessage();
+          };
+          suggestionsContainer.appendChild(btn);
+        });
+      }
+
+      // Define Calendly popup globally to intercept and make sure it opens correctly
+      window.openCalendlyPopup = function(url) {
+        let targetUrl = (url || '').trim();
+        // Clean trailing parenthesis if it was captured from Markdown wrapping
+        if (targetUrl.endsWith(')') && !targetUrl.includes('(')) {
+          targetUrl = targetUrl.slice(0, -1);
+        }
+        targetUrl = targetUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
+
+        // Fallback to verified booking URL if needed
+        if (!targetUrl || !targetUrl.includes('calendly.com')) {
+          targetUrl = 'https://calendly.com/mudasirali-cognaratraining/30min';
+        }
+        if (window.Calendly) {
+          window.Calendly.initPopupWidget({ url: targetUrl });
+        } else {
+          window.open(targetUrl, '_blank');
+        }
+      };
 
       // ── Open / Close ──────────────────────────────────────────────
       function openChat() {
@@ -383,13 +513,13 @@
       }
 
       toggle.addEventListener('click', () => isOpen ? closeChat() : openChat());
-      closeBtn.addEventListener('click', closeChat);
 
       // ── Welcome messages on first open ───────────────────────────
       let welcomed = false;
       toggle.addEventListener('click', () => {
         if (isOpen && !welcomed) {
           welcomed = true;
+          renderSuggestions(INITIAL_SUGGESTIONS);
           setTimeout(() => addMessage('Hi there! 👋 Welcome to Cognara Training!', 'bot'), 200);
           setTimeout(() => addMessage('Ask me about our courses or book a session!', 'bot'), 700);
         }
@@ -397,13 +527,52 @@
 
       // ── Helpers ───────────────────────────────────────────────────
 
+      function parseMarkdownTables(text) {
+        const lines = text.split('\n');
+        let inTable = false;
+        let tableHtml = '';
+        const newLines = [];
+
+        for (let i = 0; i < lines.length; i++) {
+          const line = lines[i].trim();
+          
+          const isSeparator = /^[:\s|-]+$/.test(line) && line.includes('-');
+          const isRow = line.startsWith('|') && line.endsWith('|');
+
+          if (isRow) {
+            if (isSeparator) continue;
+
+            const cells = line.split('|')
+              .map(c => c.trim())
+              .filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+
+            if (!inTable) {
+              inTable = true;
+              tableHtml = '<div class="cog-table-wrapper"><table class="cog-msg-table">';
+              tableHtml += '<thead><tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
+            } else {
+              tableHtml += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
+            }
+          } else {
+            if (inTable) {
+              inTable = false;
+              tableHtml += '</tbody></table></div>';
+              newLines.push(tableHtml);
+              tableHtml = '';
+            }
+            newLines.push(lines[i]);
+          }
+        }
+        
+        if (inTable) {
+          tableHtml += '</tbody></table></div>';
+          newLines.push(tableHtml);
+        }
+        return newLines.join('\n');
+      }
+
       /**
        * Convert a plain text bot reply into safe HTML.
-       * Handles:
-       *  - **bold**  → <strong>
-       *  - *italic*  → <em>
-       *  - **https://...**  or plain https://... → <a> clickable link
-       *  - \n → <br>
        */
       function renderMessage(raw) {
         // 1. Escape HTML (XSS safety)
@@ -412,29 +581,41 @@
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
 
-        // 2. Helper: pick button label based on URL
+        // 2. Convert escaped <br> tags back to actual HTML line breaks
+        t = t.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+
+        // 3. Parse markdown tables
+        t = parseMarkdownTables(t);
+
+        // 4. Helper: pick button label based on URL
         function linkBtn(url) {
-          const decoded = decodeURIComponent(url);
+          let cleanUrl = (url || '').trim();
+          // Clean trailing parenthesis if it was captured from Markdown wrapping
+          if (cleanUrl.endsWith(')') && !cleanUrl.includes('(')) {
+            cleanUrl = cleanUrl.slice(0, -1);
+          }
+          cleanUrl = cleanUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
+
+          const decoded = decodeURIComponent(cleanUrl);
           if (/calendly\.com/i.test(decoded)) {
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">📅 Book a 30-minute meeting</a>`;
+            return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a 30-minute meeting</button>`;
           }
           if (/calendly/i.test(decoded)) {
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">📅 Book a session</a>`;
+            return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a session</button>`;
           }
-          // Generic URL label
           try {
-            const host = new URL(url).hostname.replace(/^www\./, '');
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 ${host}</a>`;
+            const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
+            return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 ${host}</a>`;
           } catch {
-            return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 Open link</a>`;
+            return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 Open link</a>`;
           }
         }
 
-        // 3. Replace markdown-wrapped URLs: **URL** or *URL*
+        // 5. Replace markdown-wrapped URLs: **URL** or *URL*
         t = t.replace(/\*\*(https?:\/\/[^\s*&]+)\*\*/g, (_, url) => linkBtn(url));
         t = t.replace(/\*(https?:\/\/[^\s*&]+)\*/g,   (_, url) => linkBtn(url));
 
-        // 4. Replace remaining bare URLs (not already inside an href)
+        // 6. Replace remaining bare URLs (not already inside an href or onclick)
         t = t.replace(/(^|[^"=>])(https?:\/\/[^\s<&]+)/g, (match, pre, url) => {
           return pre + linkBtn(url);
         });
@@ -545,6 +726,14 @@
           }
 
           addMessage(finalReply.trim(), 'bot');
+
+          // Auto-adjust suggestion chips based on bot response content
+          const replyLower = finalReply.toLowerCase();
+          if (replyLower.includes('which course') || replyLower.includes('courses you’re') || replyLower.includes('courses you\'re') || replyLower.includes('program you’d like') || replyLower.includes('program you\'d like')) {
+            renderSuggestions(COURSE_SUGGESTIONS);
+          } else {
+            renderSuggestions(INITIAL_SUGGESTIONS);
+          }
 
         } catch (error) {
           hideTyping();
