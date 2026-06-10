@@ -52,7 +52,7 @@ export default function Section_One() {
             >
                Cognara Training helps businesses and professionals grow through expert legal knowledge, immersive workplace learning, and inclusive services. We combine our expertise in Industrial Relations with emerging technology to create Corporate Training that is accessible, engaging, and effective.
             </p>
-            <div className="mt-10 sm:mt-12">
+            <div className="mt-10 sm:mt-12 flex flex-wrap gap-4 justify-center lg:justify-start items-center">
               <button 
                 onClick={() => {
                   const servicesSection = document.getElementById('services');
@@ -67,6 +67,29 @@ export default function Section_One() {
                 }}
               >
                 Get Started
+              </button>
+              
+              <button 
+                onClick={() => {
+                  if (window.Calendly) {
+                    window.Calendly.initPopupWidget({ url: 'https://calendly.com/cognaratraining' });
+                  } else {
+                    alert('Calendly is loading, please try again in a moment.');
+                  }
+                }}
+                className="font-semibold shadow-lg hover:scale-105 transition-all duration-300"
+                style={{
+                  background: '#4a90d9',
+                  color: 'white',
+                  padding: '12px 24px',
+                  borderRadius: '6px',
+                  border: 'none',
+                  cursor: 'pointer',
+                  fontSize: '16px',
+                  fontFamily: "'DM Sans', sans-serif"
+                }}
+              >
+                📅 Book a Session
               </button>
             </div>
           </div>
