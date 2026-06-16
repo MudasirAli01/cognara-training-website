@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import logo from '../../assets/logo.png';
 
 export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -21,8 +22,9 @@ export default function Navbar() {
     <>
       <nav className="sticky top-0 bg-[#0E1A2A] backdrop-blur-md flex items-center justify-between px-4 sm:px-6 py-3 sm:py-4 rounded-none shadow-md z-50 w-full" style={{ fontFamily: "'DM Sans', sans-serif" }}>
 
-        <Link to="/" className="pl-2 hover:opacity-80 transition-opacity">
-          <span className="text-[#FFFFFF] text-base sm:text-lg font-bold">Cognara <span className="text-[#3793BE]">Training</span></span>
+        <Link to="/" className="pl-2 hover:opacity-80 transition-opacity flex items-center gap-0">
+          <img src={logo} alt="Cognara Logo" className="h-12 sm:h-14 w-auto object-contain transition-transform hover:scale-105 -mr-1 sm:-mr-1.5" style={{ clipPath: 'inset(0 15% 0 15%)' }} />
+          <span className="text-[#FFFFFF] text-lg sm:text-xl font-bold">Cognara <span className="text-[#3793BE]">Training</span></span>
         </Link>
 
         {/* Desktop Menu */}

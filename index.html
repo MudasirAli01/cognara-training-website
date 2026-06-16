@@ -41,6 +41,7 @@
         flex-direction: column;
         overflow: hidden;
         animation: cogSlideUp 0.25s ease;
+        z-index: 1002; /* ensure window sits above toggle when needed */
       }
       #cog-chat-window.open {
         display: flex;
@@ -52,7 +53,7 @@
 
       /* Header */
       #cog-chat-header {
-        background: #1a1a2e;
+        background: #0E1A2A; /* Cognara dark navy */
         color: #ffffff;
         padding: 16px 18px;
         flex-shrink: 0;
@@ -62,10 +63,23 @@
         gap: 10px;
       }
       #cog-chat-header-info { flex: 1; }
+      .cog-header-avatar {
+        width: 42px;
+        height: 42px;
+        border-radius: 8px;
+        background: #3793BE;
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        margin-right: 10px;
+        flex-shrink: 0;
+      }
       #cog-chat-header h3 {
         margin: 0 0 3px;
         font-size: 16px;
-        font-weight: 700;
+        font-weight: 800;
         color: #fff;
       }
       #cog-chat-header p {
@@ -131,10 +145,11 @@
         box-shadow: 0 1px 4px rgba(0,0,0,0.08);
       }
       .cog-msg.user {
-        background: #4a90d9;
+        background: linear-gradient(90deg,#3793BE 0%, #36608F 100%);
         color: #ffffff;
         border-radius: 12px 4px 12px 12px;
         align-self: flex-end;
+        box-shadow: 0 6px 14px rgba(55,147,190,0.12);
       }
 
       /* Typing indicator */
@@ -151,7 +166,7 @@
       #cog-typing.show { display: flex; }
       .cog-dot {
         width: 6px; height: 6px;
-        background: #4a90d9;
+        background: #3793BE;
         border-radius: 50%;
         animation: cogBounce 1.2s infinite ease-in-out;
       }
@@ -169,22 +184,22 @@
         gap: 6px;
         margin-top: 8px;
         padding: 9px 16px;
-        background: #4a90d9;
+        background: #3793BE;
         color: #ffffff !important;
         text-decoration: none !important;
         border-radius: 8px;
         font-size: 13.5px;
         font-weight: 600;
         font-family: 'DM Sans', sans-serif;
-        box-shadow: 0 2px 10px rgba(74,144,217,0.35);
+        box-shadow: 0 2px 10px rgba(55,147,190,0.28);
         transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
         cursor: pointer;
         line-height: 1;
       }
       .cog-link-btn:hover {
-        background: #357abd;
+        background: #2f88a8;
         transform: translateY(-1px);
-        box-shadow: 0 4px 16px rgba(74,144,217,0.45);
+        box-shadow: 0 6px 18px rgba(55,147,190,0.36);
       }
       .cog-link-btn:active { transform: scale(0.97); }
       /* Inside a bot (white) bubble, keep button blue */
@@ -219,7 +234,7 @@
         cursor: pointer;
         white-space: nowrap;
         transition: all 0.2s ease;
-        box-shadow: 0 1px 3px rgba(55,147,190,0.1);
+        box-shadow: 0 1px 3px rgba(55,147,190,0.08);
         font-family: 'DM Sans', sans-serif;
       }
       .cog-suggest-chip:hover {
@@ -281,60 +296,91 @@
       }
       #cog-chat-input {
         flex: 1;
-        border: 1.5px solid #e0e3ec;
-        border-radius: 10px;
-        padding: 9px 12px;
+        border: 1.5px solid #e6eef8;
+        border-radius: 12px;
+        padding: 8px 10px;
         font-size: 14px;
         font-family: 'DM Sans', sans-serif;
         outline: none;
         transition: border-color 0.2s;
         background: #f7f8fc;
         color: #1a1a2e;
+        resize: none;
+        overflow: hidden;
+        min-height: 36px;
+        max-height: 120px;
+        line-height: 1.4;
       }
-      #cog-chat-input:focus {
-        border-color: #4a90d9;
-        background: #fff;
-      }
+      #cog-chat-input:focus { border-color: #3793BE; background: #fff; }
       #cog-chat-input::placeholder { color: #a0a8c0; }
+
       #cog-chat-send {
-        background: #4a90d9;
+        background: #3793BE;
+        color: #fff;
         border: none;
         border-radius: 10px;
         width: 38px;
         height: 38px;
-        color: #fff;
         cursor: pointer;
         display: flex;
         align-items: center;
         justify-content: center;
         flex-shrink: 0;
-        transition: background 0.2s, transform 0.15s;
+        transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+        box-shadow: 0 8px 18px rgba(55,147,190,0.16);
       }
-      #cog-chat-send:hover  { background: #357abd; }
+      #cog-chat-send:hover { background: #2f88a8; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(55,147,190,0.22); }
       #cog-chat-send:active { transform: scale(0.92); }
-      #cog-chat-send svg { width: 17px; height: 17px; }
+      #cog-chat-send svg { width: 17px; height: 17px; color: #fff; }
+      #cog-chat-send[disabled] { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
 
       /* ── Toggle Bubble ──────────────────────────────────────── */
+      /* Circular chat icon toggle */
       #cog-chat-toggle {
-        width: 60px;
-        height: 60px;
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 56px;
+        height: 56px;
+        padding: 0;
         border-radius: 50%;
-        background: #4a90d9;
+        background: #3793BE;
         border: none;
         cursor: pointer;
-        box-shadow: 0 4px 20px rgba(74,144,217,0.5);
+        box-shadow: 0 8px 26px rgba(55,147,190,0.18);
         display: flex;
         align-items: center;
         justify-content: center;
-        transition: background 0.2s, transform 0.2s;
-        flex-shrink: 0;
+        transition: background 0.18s ease, transform 0.12s ease, opacity 0.12s;
+        z-index: 1001;
       }
-      #cog-chat-toggle:hover  { background: #357abd; transform: scale(1.06); }
-      #cog-chat-toggle:active { transform: scale(0.94); }
-      #cog-chat-toggle svg { width: 26px; height: 26px; color: #fff; }
-      #cog-chat-toggle .icon-close { display: none; }
-      #cog-chat-toggle.is-open .icon-chat  { display: none; }
-      #cog-chat-toggle.is-open .icon-close { display: block; }
+      #cog-chat-toggle:hover { background: #2f88a8; transform: translateY(-2px); }
+      #cog-chat-toggle:active { transform: translateY(0); }
+      #cog-chat-toggle svg { width: 22px; height: 22px; color: #fff; }
+
+      /* Hide the floating icon while chat window is open to avoid overlap */
+      #cog-chat-toggle.is-open { opacity: 0; transform: scale(0.92) translateY(6px); pointer-events: none; display: none !important; }
+
+      /* Keep small on mobile */
+      @media (max-width: 480px) {
+        #cog-chat-toggle { width: 52px; height: 52px; bottom: 16px; right: 16px; }
+      }
+
+      /* Avatar used in bubble */
+      .cog-avatar {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #0E1A2A;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-family: 'DM Sans', sans-serif;
+        font-size: 18px;
+        box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+      }
 
       /* ── Responsive: Tablet ─────────────────────────────────── */
       @media (max-width: 768px) {
@@ -381,10 +427,17 @@
 
         <!-- Header -->
         <div id="cog-chat-header">
+          <div class="cog-header-avatar">C</div>
           <div id="cog-chat-header-info">
-            <h3>Cognara Assistant 🤖</h3>
-            <p>Ask me about courses or book a session!</p>
+            <h3>Cognara Training AI Assistant</h3>
+            <p>Ask me about our courses or book a session</p>
           </div>
+          <button id="cog-chat-close" aria-label="Close chat">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18" />
+              <line x1="6" y1="6" x2="18" y2="18" />
+            </svg>
+          </button>
         </div>
 
         <!-- Messages -->
@@ -405,7 +458,7 @@
           <input
             id="cog-chat-input"
             type="text"
-            placeholder="Type your message..."
+            placeholder="Ask Cognara a question..."
             autocomplete="off"
           />
           <button id="cog-chat-send" aria-label="Send message">
@@ -420,17 +473,13 @@
       </div>
 
       <!-- Bubble toggle button -->
-      <button id="cog-chat-toggle" aria-label="Open chat">
-        <!-- Chat icon (default) -->
-        <svg class="icon-chat" viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20 2H4C2.9 2 2 2.9 2 4v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-2 12H6v-2h12v2zm0-3H6V9h12v2zm0-3H6V6h12v2z"/>
-        </svg>
-        <!-- Close icon (when open) -->
-        <svg class="icon-close" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2.5"
-             stroke-linecap="round" stroke-linejoin="round">
-          <line x1="18" y1="6" x2="6" y2="18"/>
-          <line x1="6"  y1="6" x2="18" y2="18"/>
+      <button id="cog-chat-toggle" aria-label="Open chat" title="Chat with Cognara">
+        <!-- Message icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#3793BE" stroke="none" opacity="0.0"/>
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <line x1="8" y1="11" x2="16" y2="11" />
+          <line x1="8" y1="15" x2="13" y2="15" />
         </svg>
       </button>
     </div>
@@ -447,6 +496,7 @@
       const messages = document.getElementById('cog-chat-messages');
       const typing   = document.getElementById('cog-typing');
       const suggestionsContainer = document.getElementById('cog-chat-suggestions');
+      const closeBtn = document.getElementById('cog-chat-close');
 
       let isOpen = false;
 
@@ -513,6 +563,8 @@
       }
 
       toggle.addEventListener('click', () => isOpen ? closeChat() : openChat());
+
+      if (closeBtn) closeBtn.addEventListener('click', closeChat);
 
       // ── Welcome messages on first open ───────────────────────────
       let welcomed = false;
@@ -586,6 +638,16 @@
 
         // 3. Parse markdown tables
         t = parseMarkdownTables(t);
+        
+          // 4. Convert Markdown headings (lines starting with #) to HTML headings
+          t = t.split('\n').map(line => {
+            const m = line.match(/^(#{1,6})\s+(.*)$/);
+            if (m) {
+              const level = Math.min(6, m[1].length);
+              return `<h${level}>${m[2].trim()}</h${level}>`;
+            }
+            return line;
+          }).join('\n');
 
         // 4. Helper: pick button label based on URL
         function linkBtn(url) {

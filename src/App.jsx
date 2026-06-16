@@ -8,6 +8,7 @@ import FAQPage from './pages/FAQPage';
 import TrainingProgramsPage from './pages/TrainingProgramsPage';
 import SoftwareDevelopmentPage from './pages/SoftwareDevelopmentPage';
 import ConsultingServicesPage from './pages/ConsultingServicesPage';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage';
 
 function App() {
   const [isLoading, setIsLoading] = useState(true);
@@ -44,8 +45,10 @@ function App() {
             <Route path="/services/training" element={<TrainingProgramsPage />} />
             <Route path="/services/consulting" element={<ConsultingServicesPage />} />
             <Route path="/services/development" element={<SoftwareDevelopmentPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           </Routes>
         </main>
+
       </div>
     </Router>
   );

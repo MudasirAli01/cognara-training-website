@@ -97,11 +97,11 @@ export default function Section_One() {
           {/* Right side - Image */}
           <div className="relative">
             <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img 
-                src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80" 
-                alt="Professional learning and development" 
-                className="w-full h-[400px] lg:h-[500px] object-cover"
-              />
+                <img 
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&q=80" 
+                  alt="Professional English men and women collaborating" 
+                  className="w-full h-[400px] lg:h-[500px] object-cover"
+                />
               {/* Overlay gradient for better contrast */}
               <div className="absolute inset-0 bg-gradient-to-t from-[#0A2647]/20 to-transparent"></div>
             </div>

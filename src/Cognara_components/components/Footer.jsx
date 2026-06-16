@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Facebook, Linkedin } from "lucide-react";
+import logo from "../../assets/logo.png";
 
 const Footer = () => {
   return (
@@ -11,8 +12,9 @@ const Footer = () => {
           
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
-            <h3 className="text-[#FFFFFF] text-xl font-bold mb-4">
-              Cognara <span className="text-[#3793BE]">Training</span>
+            <h3 className="text-[#FFFFFF] text-xl font-bold mb-4 flex items-center gap-0">
+              <img src={logo} alt="Cognara Logo" className="h-12 sm:h-14 w-auto object-contain -mr-1 sm:-mr-1.5" style={{ clipPath: 'inset(0 15% 0 15%)' }} />
+              <span>Cognara <span className="text-[#3793BE]">Training</span></span>
             </h3>
             <p className="text-[#E4E7EF] text-sm leading-relaxed mb-4" style={{ fontFamily: "'DM Sans', sans-serif" }}>
               Empowering businesses and professionals through practical legal knowledge, 
@@ -66,13 +68,13 @@ const Footer = () => {
             </h4>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="#"
+                <Link
+                  to="/privacy-policy"
                   className="text-[#E4E7EF] text-sm hover:text-[#3793BE] transition-colors"
                   style={{ fontFamily: "'DM Sans', sans-serif" }}
                 >
                   Privacy Policy
-                </a>
+                </Link>
               </li>
               <li>
                 <a

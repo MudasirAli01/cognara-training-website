@@ -98,33 +98,42 @@ export function Section_Four() {
 
   const cases = [
     {
-      tag: "Real Estate",
+      tag: "Enterprise AI",
       tagColor: "bg-blue-600",
-      title: "Real Estate Agency",
-      desc: "Automated lead qualification system that pre-screens potential buyers and books property viewings automatically.",
-      quote: "+40% more booked property viewings with AI email automation",
-      img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80",
-    },
-    {
-      tag: "E-Commerce",
-      tagColor: "bg-green-500",
-      title: "E-Commerce Store",
-      desc: "Customer support system that handles returns, product questions, and escalations automatically.",
-      quote: "90% of customer inquiries resolved automatically, 24/7 support coverage",
-      img: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80",
-    },
-    {
-      tag: "Coming Soon",
-      tagColor: "bg-[#3793BE]",
-      title: "Apprentice Project - AppM8",
-      desc: "A hands-free, voice-enabled assistant for apprentices in the trades.",
-      quote: "Real-time problem solving on site",
-      img: null,
-      comingSoon: true,
+      title: "Auctoritas",
+      desc: "An AI-powered knowledge layer that unifies enterprise agreements, policies, SOPs, and training content into a single conversational platform for instant support.",
+      quote: "Turn workplace knowledge into instant, on-demand support",
+      img: "/auctoritas_card.png",
       features: [
-        "Real-time problem solving on site",
-        "Trade specific guidance (carpentry, electrical, plumbing)",
-        "Australian standards compliance"
+        "🔍 Multi-source Search",
+        "💬 Conversational Q&A",
+        "📄 Document Parsing"
+      ]
+    },
+    {
+      tag: "Migration & Licensing",
+      tagColor: "bg-green-500",
+      title: "Tradie Migration",
+      desc: "A specialized platform simplifying complex migration, skills assessment, OTSR processes, and licensing pathways for skilled overseas tradespeople.",
+      quote: "Turn your trade skills into Australian Residency",
+      img: "/tradie_migration_card.png",
+      features: [
+        "📝 Document Checklist",
+        "🎓 Skills Assessment",
+        "🗺️ Pathway Mapping"
+      ]
+    },
+    {
+      tag: "Assistive Tech",
+      tagColor: "bg-[#3793BE]",
+      title: "Rehear",
+      desc: "An AI-powered assistive tool designed for students with Auditory Processing Disorder (APD) to capture, decode, and replay spoken directions to reduce processing overload.",
+      quote: "Turn spoken classroom instructions into clear, reviewable guidance",
+      img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?w=800&q=80",
+      features: [
+        "🎙️ Audio Capture",
+        "⚡ Instant Decoding",
+        "🔄 Loop & Replay"
       ]
     },
   ];
