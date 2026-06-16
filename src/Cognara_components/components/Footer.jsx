@@ -12,8 +12,8 @@ const Footer = () => {
           
           {/* Company Info */}
           <div className="col-span-1 md:col-span-2">
-            <h3 className="text-[#FFFFFF] text-xl font-bold mb-4 flex items-center gap-0">
-              <img src={logo} alt="Cognara Logo" className="h-12 sm:h-14 w-auto object-contain -mr-1 sm:-mr-1.5" style={{ clipPath: 'inset(0 15% 0 15%)' }} />
+            <h3 className="text-[#FFFFFF] text-xl font-bold mb-4 flex items-center gap-0.5">
+              <img src={logo} alt="Cognara Logo" className="h-10 w-auto object-contain" />
               <span>Cognara <span className="text-[#3793BE]">Training</span></span>
             </h3>
             <p className="text-[#E4E7EF] text-sm leading-relaxed mb-4" style={{ fontFamily: "'DM Sans', sans-serif" }}>

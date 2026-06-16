@@ -2,810 +2,949 @@
 <html lang="en">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cognara Training</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.birds.min.js"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognara Training</title>
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta/dist/vanta.birds.min.js"></script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
+    rel="stylesheet">
 
-    <!-- Calendly Widget CSS -->
-    <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
+  <!-- Calendly Widget CSS -->
+  <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet" />
 
-    <!-- ── Custom Chat Bubble Styles ──────────────────────────── -->
-    <style>
-      /* Wrapper: fixed to bottom-right */
+  <!-- ── Custom Chat Bubble Styles ──────────────────────────── -->
+  <style>
+    /* Wrapper: fixed to bottom-right */
+    #cog-chat-wrapper {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 9999;
+      font-family: 'DM Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    /* ── Chat Window ────────────────────────────────────────── */
+    #cog-chat-window {
+      width: 370px;
+      height: 500px;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+      display: none;
+      /* hidden by default */
+      flex-direction: column;
+      overflow: hidden;
+      animation: cogSlideUp 0.25s ease;
+      z-index: 1002;
+      /* ensure window sits above toggle when needed */
+    }
+
+    #cog-chat-window.open {
+      display: flex;
+    }
+
+    @keyframes cogSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.97);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Header */
+    #cog-chat-header {
+      background: #0E1A2A;
+      /* Cognara dark navy */
+      color: #ffffff;
+      padding: 16px 18px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    #cog-chat-header-info {
+      flex: 1;
+    }
+
+    .cog-header-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 8px;
+      background: #3793BE;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-right: 10px;
+      flex-shrink: 0;
+    }
+
+    #cog-chat-header h3 {
+      margin: 0 0 3px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    #cog-chat-header p {
+      margin: 0;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    #cog-chat-close {
+      background: rgba(255, 255, 255, 0.12);
+      border: none;
+      color: #fff;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 16px;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s;
+    }
+
+    #cog-chat-close:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    /* Messages area */
+    #cog-chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f7f8fc;
+      scroll-behavior: smooth;
+    }
+
+    #cog-chat-messages::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    #cog-chat-messages::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #cog-chat-messages::-webkit-scrollbar-thumb {
+      background: #d0d5e3;
+      border-radius: 4px;
+    }
+
+    /* Message bubbles */
+    .cog-msg {
+      max-width: 82%;
+      padding: 9px 13px;
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.55;
+      word-wrap: break-word;
+      animation: cogMsgIn 0.18s ease;
+    }
+
+    @keyframes cogMsgIn {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .cog-msg.bot {
+      background: #ffffff;
+      color: #1a1a2e;
+      border-radius: 4px 12px 12px 12px;
+      align-self: flex-start;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .cog-msg.user {
+      background: linear-gradient(90deg, #3793BE 0%, #36608F 100%);
+      color: #ffffff;
+      border-radius: 12px 4px 12px 12px;
+      align-self: flex-end;
+      box-shadow: 0 6px 14px rgba(55, 147, 190, 0.12);
+    }
+
+    /* Typing indicator */
+    #cog-typing {
+      display: none;
+      align-self: flex-start;
+      background: #ffffff;
+      border-radius: 4px 12px 12px 12px;
+      padding: 9px 14px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      gap: 4px;
+      align-items: center;
+    }
+
+    #cog-typing.show {
+      display: flex;
+    }
+
+    .cog-dot {
+      width: 6px;
+      height: 6px;
+      background: #3793BE;
+      border-radius: 50%;
+      animation: cogBounce 1.2s infinite ease-in-out;
+    }
+
+    .cog-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .cog-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes cogBounce {
+
+      0%,
+      80%,
+      100% {
+        transform: scale(0.7);
+        opacity: 0.5;
+      }
+
+      40% {
+        transform: scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* ── Link buttons inside chat bubbles ─────────────────── */
+    .cog-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      padding: 9px 16px;
+      background: #3793BE;
+      color: #ffffff !important;
+      text-decoration: none !important;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 600;
+      font-family: 'DM Sans', sans-serif;
+      box-shadow: 0 2px 10px rgba(55, 147, 190, 0.28);
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .cog-link-btn:hover {
+      background: #2f88a8;
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(55, 147, 190, 0.36);
+    }
+
+    .cog-link-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Inside a bot (white) bubble, keep button blue */
+    .cog-msg.bot .cog-link-btn {
+      color: #fff !important;
+    }
+
+    /* Suggestions area */
+    #cog-chat-suggestions {
+      display: flex;
+      gap: 8px;
+      padding: 0;
+      overflow-x: auto;
+      background: #f7f8fc;
+      flex-shrink: 0;
+      scrollbar-width: none;
+      /* Firefox */
+      transition: padding 0.2s ease;
+    }
+
+    #cog-chat-suggestions:not(:empty) {
+      padding: 8px 12px;
+      border-top: 1px solid #e8eaf0;
+    }
+
+    #cog-chat-suggestions::-webkit-scrollbar {
+      display: none;
+      /* WebKit */
+    }
+
+    .cog-suggest-chip {
+      background: #ffffff;
+      color: #3793be;
+      border: 1.5px solid #3793be;
+      border-radius: 18px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(55, 147, 190, 0.08);
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .cog-suggest-chip:hover {
+      background: #3793be;
+      color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 3px 8px rgba(55, 147, 190, 0.2);
+    }
+
+    .cog-suggest-chip:active {
+      transform: scale(0.95);
+    }
+
+    /* Table styles inside bot replies */
+    .cog-table-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      margin: 8px 0;
+      border: 1px solid #e8eaf0;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .cog-msg-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+      font-family: 'DM Sans', sans-serif;
+    }
+
+    .cog-msg-table th {
+      background-color: #f0f4f9;
+      color: #1a1a2e;
+      font-weight: 700;
+      padding: 8px 10px;
+      border-bottom: 2px solid #d0e2f0;
+    }
+
+    .cog-msg-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #e8eaf0;
+      color: #2c3e50;
+      line-height: 1.5;
+      vertical-align: top;
+    }
+
+    .cog-msg-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cog-msg-table tr:nth-child(even) {
+      background-color: #f7f9fc;
+    }
+
+    /* Input bar */
+    #cog-chat-footer {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid #e8eaf0;
+      background: #fff;
+      flex-shrink: 0;
+    }
+
+    #cog-chat-input {
+      flex: 1;
+      border: 1.5px solid #e6eef8;
+      border-radius: 12px;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f7f8fc;
+      color: #1a1a2e;
+      resize: none;
+      overflow: hidden;
+      min-height: 36px;
+      max-height: 120px;
+      line-height: 1.4;
+    }
+
+    #cog-chat-input:focus {
+      border-color: #3793BE;
+      background: #fff;
+    }
+
+    #cog-chat-input::placeholder {
+      color: #a0a8c0;
+    }
+
+    #cog-chat-send {
+      background: #3793BE;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+      box-shadow: 0 8px 18px rgba(55, 147, 190, 0.16);
+    }
+
+    #cog-chat-send:hover {
+      background: #2f88a8;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 22px rgba(55, 147, 190, 0.22);
+    }
+
+    #cog-chat-send:active {
+      transform: scale(0.92);
+    }
+
+    #cog-chat-send svg {
+      width: 17px;
+      height: 17px;
+      color: #fff;
+    }
+
+    #cog-chat-send[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* ── Toggle Bubble ──────────────────────────────────────── */
+    /* Circular chat icon toggle */
+    #cog-chat-toggle {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      border-radius: 50%;
+      background: #3793BE;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 26px rgba(55, 147, 190, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.18s ease, transform 0.12s ease, opacity 0.12s;
+      z-index: 1001;
+    }
+
+    #cog-chat-toggle:hover {
+      background: #2f88a8;
+      transform: translateY(-2px);
+    }
+
+    #cog-chat-toggle:active {
+      transform: translateY(0);
+    }
+
+    #cog-chat-toggle svg {
+      width: 22px;
+      height: 22px;
+      color: #fff;
+    }
+
+    /* Hide the floating icon while chat window is open to avoid overlap */
+    #cog-chat-toggle.is-open {
+      opacity: 0;
+      transform: scale(0.92) translateY(6px);
+      pointer-events: none;
+      display: none !important;
+    }
+
+    /* Keep small on mobile */
+    @media (max-width: 480px) {
+      #cog-chat-toggle {
+        width: 52px;
+        height: 52px;
+        bottom: 16px;
+        right: 16px;
+      }
+    }
+
+    /* Avatar used in bubble */
+    .cog-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #ffffff;
+      color: #0E1A2A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 18px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+    }
+
+    /* ── Responsive: Tablet ─────────────────────────────────── */
+    @media (max-width: 768px) {
       #cog-chat-wrapper {
-        position: fixed;
-        bottom: 24px;
-        right: 24px;
-        z-index: 9999;
-        font-family: 'DM Sans', sans-serif;
-        display: flex;
-        flex-direction: column;
-        align-items: flex-end;
-        gap: 12px;
+        bottom: 16px;
+        right: 16px;
       }
 
-      /* ── Chat Window ────────────────────────────────────────── */
       #cog-chat-window {
-        width: 370px;
-        height: 500px;
-        background: #ffffff;
-        border-radius: 16px;
-        box-shadow: 0 8px 40px rgba(0,0,0,0.22);
-        display: none;           /* hidden by default */
-        flex-direction: column;
-        overflow: hidden;
-        animation: cogSlideUp 0.25s ease;
-        z-index: 1002; /* ensure window sits above toggle when needed */
+        width: calc(100vw - 32px);
       }
-      #cog-chat-window.open {
-        display: flex;
-      }
-      @keyframes cogSlideUp {
-        from { opacity: 0; transform: translateY(16px) scale(0.97); }
-        to   { opacity: 1; transform: translateY(0)   scale(1);     }
-      }
+    }
 
-      /* Header */
-      #cog-chat-header {
-        background: #0E1A2A; /* Cognara dark navy */
-        color: #ffffff;
-        padding: 16px 18px;
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 10px;
-      }
-      #cog-chat-header-info { flex: 1; }
-      .cog-header-avatar {
-        width: 42px;
-        height: 42px;
-        border-radius: 8px;
-        background: #3793BE;
-        color: #fff;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        margin-right: 10px;
-        flex-shrink: 0;
-      }
-      #cog-chat-header h3 {
-        margin: 0 0 3px;
-        font-size: 16px;
-        font-weight: 800;
-        color: #fff;
-      }
-      #cog-chat-header p {
-        margin: 0;
-        font-size: 12px;
-        color: rgba(255,255,255,0.75);
-      }
-      #cog-chat-close {
-        background: rgba(255,255,255,0.12);
-        border: none;
-        color: #fff;
-        width: 28px;
-        height: 28px;
-        border-radius: 50%;
-        cursor: pointer;
-        font-size: 16px;
-        line-height: 1;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: background 0.2s;
-      }
-      #cog-chat-close:hover { background: rgba(255,255,255,0.25); }
-
-      /* Messages area */
-      #cog-chat-messages {
-        flex: 1;
-        overflow-y: auto;
-        padding: 16px 14px;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        background: #f7f8fc;
-        scroll-behavior: smooth;
-      }
-      #cog-chat-messages::-webkit-scrollbar { width: 4px; }
-      #cog-chat-messages::-webkit-scrollbar-track { background: transparent; }
-      #cog-chat-messages::-webkit-scrollbar-thumb {
-        background: #d0d5e3;
-        border-radius: 4px;
-      }
-
-      /* Message bubbles */
-      .cog-msg {
-        max-width: 82%;
-        padding: 9px 13px;
-        border-radius: 12px;
-        font-size: 14px;
-        line-height: 1.55;
-        word-wrap: break-word;
-        animation: cogMsgIn 0.18s ease;
-      }
-      @keyframes cogMsgIn {
-        from { opacity: 0; transform: translateY(6px); }
-        to   { opacity: 1; transform: translateY(0);   }
-      }
-      .cog-msg.bot {
-        background: #ffffff;
-        color: #1a1a2e;
-        border-radius: 4px 12px 12px 12px;
-        align-self: flex-start;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-      }
-      .cog-msg.user {
-        background: linear-gradient(90deg,#3793BE 0%, #36608F 100%);
-        color: #ffffff;
-        border-radius: 12px 4px 12px 12px;
-        align-self: flex-end;
-        box-shadow: 0 6px 14px rgba(55,147,190,0.12);
-      }
-
-      /* Typing indicator */
-      #cog-typing {
-        display: none;
-        align-self: flex-start;
-        background: #ffffff;
-        border-radius: 4px 12px 12px 12px;
-        padding: 9px 14px;
-        box-shadow: 0 1px 4px rgba(0,0,0,0.08);
-        gap: 4px;
-        align-items: center;
-      }
-      #cog-typing.show { display: flex; }
-      .cog-dot {
-        width: 6px; height: 6px;
-        background: #3793BE;
-        border-radius: 50%;
-        animation: cogBounce 1.2s infinite ease-in-out;
-      }
-      .cog-dot:nth-child(2) { animation-delay: 0.2s; }
-      .cog-dot:nth-child(3) { animation-delay: 0.4s; }
-      @keyframes cogBounce {
-        0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
-        40%            { transform: scale(1);   opacity: 1;   }
-      }
-
-      /* ── Link buttons inside chat bubbles ─────────────────── */
-      .cog-link-btn {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        margin-top: 8px;
-        padding: 9px 16px;
-        background: #3793BE;
-        color: #ffffff !important;
-        text-decoration: none !important;
-        border-radius: 8px;
-        font-size: 13.5px;
-        font-weight: 600;
-        font-family: 'DM Sans', sans-serif;
-        box-shadow: 0 2px 10px rgba(55,147,190,0.28);
-        transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
-        cursor: pointer;
-        line-height: 1;
-      }
-      .cog-link-btn:hover {
-        background: #2f88a8;
-        transform: translateY(-1px);
-        box-shadow: 0 6px 18px rgba(55,147,190,0.36);
-      }
-      .cog-link-btn:active { transform: scale(0.97); }
-      /* Inside a bot (white) bubble, keep button blue */
-      .cog-msg.bot .cog-link-btn { color: #fff !important; }
-
-      /* Suggestions area */
-      #cog-chat-suggestions {
-        display: flex;
-        gap: 8px;
+    /* ── Responsive: Mobile — bottom sheet ─────────────────── */
+    @media (max-width: 480px) {
+      #cog-chat-wrapper {
+        bottom: 0;
+        right: 0;
+        left: 0;
+        align-items: flex-end;
         padding: 0;
-        overflow-x: auto;
-        background: #f7f8fc;
-        flex-shrink: 0;
-        scrollbar-width: none; /* Firefox */
-        transition: padding 0.2s ease;
-      }
-      #cog-chat-suggestions:not(:empty) {
-        padding: 8px 12px;
-        border-top: 1px solid #e8eaf0;
-      }
-      #cog-chat-suggestions::-webkit-scrollbar {
-        display: none; /* WebKit */
-      }
-      .cog-suggest-chip {
-        background: #ffffff;
-        color: #3793be;
-        border: 1.5px solid #3793be;
-        border-radius: 18px;
-        padding: 6px 12px;
-        font-size: 12px;
-        font-weight: 600;
-        cursor: pointer;
-        white-space: nowrap;
-        transition: all 0.2s ease;
-        box-shadow: 0 1px 3px rgba(55,147,190,0.08);
-        font-family: 'DM Sans', sans-serif;
-      }
-      .cog-suggest-chip:hover {
-        background: #3793be;
-        color: #ffffff;
-        transform: translateY(-1px);
-        box-shadow: 0 3px 8px rgba(55,147,190,0.2);
-      }
-      .cog-suggest-chip:active {
-        transform: scale(0.95);
+        gap: 0;
       }
 
-      /* Table styles inside bot replies */
-      .cog-table-wrapper {
-        width: 100%;
-        overflow-x: auto;
-        margin: 8px 0;
-        border: 1px solid #e8eaf0;
-        border-radius: 8px;
-        background: #ffffff;
-      }
-      .cog-msg-table {
-        width: 100%;
-        border-collapse: collapse;
-        text-align: left;
-        font-size: 13px;
-        font-family: 'DM Sans', sans-serif;
-      }
-      .cog-msg-table th {
-        background-color: #f0f4f9;
-        color: #1a1a2e;
-        font-weight: 700;
-        padding: 8px 10px;
-        border-bottom: 2px solid #d0e2f0;
-      }
-      .cog-msg-table td {
-        padding: 8px 10px;
-        border-bottom: 1px solid #e8eaf0;
-        color: #2c3e50;
-        line-height: 1.5;
-        vertical-align: top;
-      }
-      .cog-msg-table tr:last-child td {
-        border-bottom: none;
-      }
-      .cog-msg-table tr:nth-child(even) {
-        background-color: #f7f9fc;
+      #cog-chat-window {
+        width: 100vw;
+        height: 88vh;
+        border-radius: 16px 16px 0 0;
       }
 
-      /* Input bar */
-      #cog-chat-footer {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 10px 12px;
-        border-top: 1px solid #e8eaf0;
-        background: #fff;
-        flex-shrink: 0;
-      }
-      #cog-chat-input {
-        flex: 1;
-        border: 1.5px solid #e6eef8;
-        border-radius: 12px;
-        padding: 8px 10px;
-        font-size: 14px;
-        font-family: 'DM Sans', sans-serif;
-        outline: none;
-        transition: border-color 0.2s;
-        background: #f7f8fc;
-        color: #1a1a2e;
-        resize: none;
-        overflow: hidden;
-        min-height: 36px;
-        max-height: 120px;
-        line-height: 1.4;
-      }
-      #cog-chat-input:focus { border-color: #3793BE; background: #fff; }
-      #cog-chat-input::placeholder { color: #a0a8c0; }
-
-      #cog-chat-send {
-        background: #3793BE;
-        color: #fff;
-        border: none;
-        border-radius: 10px;
-        width: 38px;
-        height: 38px;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
-        box-shadow: 0 8px 18px rgba(55,147,190,0.16);
-      }
-      #cog-chat-send:hover { background: #2f88a8; transform: translateY(-1px); box-shadow: 0 10px 22px rgba(55,147,190,0.22); }
-      #cog-chat-send:active { transform: scale(0.92); }
-      #cog-chat-send svg { width: 17px; height: 17px; color: #fff; }
-      #cog-chat-send[disabled] { opacity: 0.6; cursor: not-allowed; box-shadow: none; }
-
-      /* ── Toggle Bubble ──────────────────────────────────────── */
-      /* Circular chat icon toggle */
       #cog-chat-toggle {
         position: fixed;
-        bottom: 24px;
-        right: 24px;
-        width: 56px;
-        height: 56px;
-        padding: 0;
-        border-radius: 50%;
-        background: #3793BE;
-        border: none;
-        cursor: pointer;
-        box-shadow: 0 8px 26px rgba(55,147,190,0.18);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        transition: background 0.18s ease, transform 0.12s ease, opacity 0.12s;
-        z-index: 1001;
+        bottom: 16px;
+        right: 16px;
+        width: 52px;
+        height: 52px;
       }
-      #cog-chat-toggle:hover { background: #2f88a8; transform: translateY(-2px); }
-      #cog-chat-toggle:active { transform: translateY(0); }
-      #cog-chat-toggle svg { width: 22px; height: 22px; color: #fff; }
-
-      /* Hide the floating icon while chat window is open to avoid overlap */
-      #cog-chat-toggle.is-open { opacity: 0; transform: scale(0.92) translateY(6px); pointer-events: none; display: none !important; }
-
-      /* Keep small on mobile */
-      @media (max-width: 480px) {
-        #cog-chat-toggle { width: 52px; height: 52px; bottom: 16px; right: 16px; }
-      }
-
-      /* Avatar used in bubble */
-      .cog-avatar {
-        width: 44px;
-        height: 44px;
-        border-radius: 50%;
-        background: #ffffff;
-        color: #0E1A2A;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-weight: 800;
-        font-family: 'DM Sans', sans-serif;
-        font-size: 18px;
-        box-shadow: 0 4px 18px rgba(0,0,0,0.12);
-      }
-
-      /* ── Responsive: Tablet ─────────────────────────────────── */
-      @media (max-width: 768px) {
-        #cog-chat-wrapper { bottom: 16px; right: 16px; }
-        #cog-chat-window  { width: calc(100vw - 32px); }
-      }
-
-      /* ── Responsive: Mobile — bottom sheet ─────────────────── */
-      @media (max-width: 480px) {
-        #cog-chat-wrapper {
-          bottom: 0; right: 0; left: 0;
-          align-items: flex-end;
-          padding: 0;
-          gap: 0;
-        }
-        #cog-chat-window {
-          width: 100vw;
-          height: 88vh;
-          border-radius: 16px 16px 0 0;
-        }
-        #cog-chat-toggle {
-          position: fixed;
-          bottom: 16px;
-          right: 16px;
-          width: 52px;
-          height: 52px;
-        }
-      }
-    </style>
+    }
+  </style>
 </head>
 
 <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
 
-    <!-- Calendly Widget JS -->
-    <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
+  <!-- Calendly Widget JS -->
+  <script src="https://assets.calendly.com/assets/external/widget.js" type="text/javascript" async></script>
 
-    <!-- ── Custom Chat Bubble HTML ──────────────────────────────── -->
-    <div id="cog-chat-wrapper">
+  <!-- ── Custom Chat Bubble HTML ──────────────────────────────── -->
+  <div id="cog-chat-wrapper">
 
-      <!-- Chat Window -->
-      <div id="cog-chat-window">
+    <!-- Chat Window -->
+    <div id="cog-chat-window">
 
-        <!-- Header -->
-        <div id="cog-chat-header">
-          <div class="cog-header-avatar">C</div>
-          <div id="cog-chat-header-info">
-            <h3>Cognara Training AI Assistant</h3>
-            <p>Ask me about our courses or book a session</p>
-          </div>
-          <button id="cog-chat-close" aria-label="Close chat">
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-          </button>
+      <!-- Header -->
+      <div id="cog-chat-header">
+        <div class="cog-header-avatar">C</div>
+        <div id="cog-chat-header-info">
+          <h3>Cognara Training AI Assistant</h3>
+          <p>Ask me about our courses or book a session</p>
         </div>
+        <button id="cog-chat-close" aria-label="Close chat">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#ffffff" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
 
-        <!-- Messages -->
-        <div id="cog-chat-messages">
-          <!-- Typing indicator -->
-          <div id="cog-typing">
-            <div class="cog-dot"></div>
-            <div class="cog-dot"></div>
-            <div class="cog-dot"></div>
-          </div>
-        </div>
-
-        <!-- Suggestion Chips -->
-        <div id="cog-chat-suggestions"></div>
-
-        <!-- Input bar -->
-        <div id="cog-chat-footer">
-          <input
-            id="cog-chat-input"
-            type="text"
-            placeholder="Ask Cognara a question..."
-            autocomplete="off"
-          />
-          <button id="cog-chat-send" aria-label="Send message">
-            <!-- Paper-plane icon -->
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <line x1="22" y1="2" x2="11" y2="13"/>
-              <polygon points="22 2 15 22 11 13 2 9 22 2"/>
-            </svg>
-          </button>
+      <!-- Messages -->
+      <div id="cog-chat-messages">
+        <!-- Typing indicator -->
+        <div id="cog-typing">
+          <div class="cog-dot"></div>
+          <div class="cog-dot"></div>
+          <div class="cog-dot"></div>
         </div>
       </div>
 
-      <!-- Bubble toggle button -->
-      <button id="cog-chat-toggle" aria-label="Open chat" title="Chat with Cognara">
-        <!-- Message icon -->
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#3793BE" stroke="none" opacity="0.0"/>
-          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-          <line x1="8" y1="11" x2="16" y2="11" />
-          <line x1="8" y1="15" x2="13" y2="15" />
-        </svg>
-      </button>
+      <!-- Suggestion Chips -->
+      <div id="cog-chat-suggestions"></div>
+
+      <!-- Input bar -->
+      <div id="cog-chat-footer">
+        <input id="cog-chat-input" type="text" placeholder="Ask Cognara a question..." autocomplete="off" />
+        <button id="cog-chat-send" aria-label="Send message">
+          <!-- Paper-plane icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="22" y1="2" x2="11" y2="13" />
+            <polygon points="22 2 15 22 11 13 2 9 22 2" />
+          </svg>
+        </button>
+      </div>
     </div>
 
-    <!-- ── Custom Chat Logic ──────────────────────────────────────── -->
-    <script>
-      const COG_WEBHOOK = 'https://cognaratraining.app.n8n.cloud/webhook/53dfa53a-e2ff-4563-96bc-3767cd243043/chat';
-      const cogSessionId = 'cog-' + Math.random().toString(36).slice(2, 11);
+    <!-- Bubble toggle button -->
+    <button id="cog-chat-toggle" aria-label="Open chat" title="Chat with Cognara">
+      <!-- Message icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"
+        stroke-linejoin="round">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" fill="#3793BE" stroke="none"
+          opacity="0.0" />
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+        <line x1="8" y1="11" x2="16" y2="11" />
+        <line x1="8" y1="15" x2="13" y2="15" />
+      </svg>
+    </button>
+  </div>
 
-      const toggle   = document.getElementById('cog-chat-toggle');
-      const window_  = document.getElementById('cog-chat-window');
-      const input    = document.getElementById('cog-chat-input');
-      const sendBtn  = document.getElementById('cog-chat-send');
-      const messages = document.getElementById('cog-chat-messages');
-      const typing   = document.getElementById('cog-typing');
-      const suggestionsContainer = document.getElementById('cog-chat-suggestions');
-      const closeBtn = document.getElementById('cog-chat-close');
+  <!-- ── Custom Chat Logic ──────────────────────────────────────── -->
+  <script>
+    const COG_WEBHOOK = 'https://cognaratraining.app.n8n.cloud/webhook/53dfa53a-e2ff-4563-96bc-3767cd243043/chat';
+    const cogSessionId = 'cog-' + Math.random().toString(36).slice(2, 11);
 
-      let isOpen = false;
+    const toggle = document.getElementById('cog-chat-toggle');
+    const window_ = document.getElementById('cog-chat-window');
+    const input = document.getElementById('cog-chat-input');
+    const sendBtn = document.getElementById('cog-chat-send');
+    const messages = document.getElementById('cog-chat-messages');
+    const typing = document.getElementById('cog-typing');
+    const suggestionsContainer = document.getElementById('cog-chat-suggestions');
+    const closeBtn = document.getElementById('cog-chat-close');
 
-      // ── Suggestion Chips Setup ─────────────────────────────────────
-      const INITIAL_SUGGESTIONS = [
-        { label: '📚 Show all courses', query: 'Show me the whole courses' },
-        { label: '📅 Book a meeting', query: 'I want to book a meeting' },
-        { label: '⚡ AI Literacy', query: 'Tell me about the AI Literacy course' },
-        { label: '⚖️ Contract Law Essentials', query: 'Tell me about the Contract Law Essentials course' }
-      ];
+    let isOpen = false;
 
-      const COURSE_SUGGESTIONS = [
-        { label: '⚖️ Contract Law Essentials', query: 'Contract Law Essentials (2 days course)' },
-        { label: '👥 Industrial Relations Law', query: 'Industrial Relations Law for HR (2 Day Course)' },
-        { label: '🧠 AI for HR', query: 'AI for HR (1 Day Course)' },
-        { label: '⚡ AI Literacy', query: 'AI Literacy' }
-      ];
+    // ── Suggestion Chips Setup ─────────────────────────────────────
+    const INITIAL_SUGGESTIONS = [
+      { label: '📚 Show all courses', query: 'Show me the whole courses' },
+      { label: '📅 Book a meeting', query: 'I want to book a meeting' },
+      { label: '⚡ AI Literacy', query: 'Tell me about the AI Literacy course' },
+      { label: '⚖️ Contract Law Essentials', query: 'Tell me about the Contract Law Essentials course' }
+    ];
 
-      function renderSuggestions(list) {
-        suggestionsContainer.innerHTML = '';
-        list.forEach(item => {
-          const btn = document.createElement('button');
-          btn.className = 'cog-suggest-chip';
-          btn.textContent = item.label;
-          btn.onclick = () => {
-            input.value = item.query;
-            sendCogMessage();
-          };
-          suggestionsContainer.appendChild(btn);
-        });
-      }
+    const COURSE_SUGGESTIONS = [
+      { label: '⚖️ Contract Law Essentials', query: 'Contract Law Essentials (2 days course)' },
+      { label: '👥 Industrial Relations Law', query: 'Industrial Relations Law for HR (2 Day Course)' },
+      { label: '🧠 AI for HR', query: 'AI for HR (1 Day Course)' },
+      { label: '⚡ AI Literacy', query: 'AI Literacy' }
+    ];
 
-      // Define Calendly popup globally to intercept and make sure it opens correctly
-      window.openCalendlyPopup = function(url) {
-        let targetUrl = (url || '').trim();
-        // Clean trailing parenthesis if it was captured from Markdown wrapping
-        if (targetUrl.endsWith(')') && !targetUrl.includes('(')) {
-          targetUrl = targetUrl.slice(0, -1);
-        }
-        targetUrl = targetUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
-
-        // Fallback to verified booking URL if needed
-        if (!targetUrl || !targetUrl.includes('calendly.com')) {
-          targetUrl = 'https://calendly.com/mudasirali-cognaratraining/30min';
-        }
-        if (window.Calendly) {
-          window.Calendly.initPopupWidget({ url: targetUrl });
-        } else {
-          window.open(targetUrl, '_blank');
-        }
-      };
-
-      // ── Open / Close ──────────────────────────────────────────────
-      function openChat() {
-        isOpen = true;
-        window_.classList.add('open');
-        toggle.classList.add('is-open');
-        input.focus();
-      }
-      function closeChat() {
-        isOpen = false;
-        window_.classList.remove('open');
-        toggle.classList.remove('is-open');
-      }
-
-      toggle.addEventListener('click', () => isOpen ? closeChat() : openChat());
-
-      if (closeBtn) closeBtn.addEventListener('click', closeChat);
-
-      // ── Welcome messages on first open ───────────────────────────
-      let welcomed = false;
-      toggle.addEventListener('click', () => {
-        if (isOpen && !welcomed) {
-          welcomed = true;
-          renderSuggestions(INITIAL_SUGGESTIONS);
-          setTimeout(() => addMessage('Hi there! 👋 Welcome to Cognara Training!', 'bot'), 200);
-          setTimeout(() => addMessage('Ask me about our courses or book a session!', 'bot'), 700);
-        }
-      });
-
-      // ── Helpers ───────────────────────────────────────────────────
-
-      function parseMarkdownTables(text) {
-        const lines = text.split('\n');
-        let inTable = false;
-        let tableHtml = '';
-        const newLines = [];
-
-        for (let i = 0; i < lines.length; i++) {
-          const line = lines[i].trim();
-          
-          const isSeparator = /^[:\s|-]+$/.test(line) && line.includes('-');
-          const isRow = line.startsWith('|') && line.endsWith('|');
-
-          if (isRow) {
-            if (isSeparator) continue;
-
-            const cells = line.split('|')
-              .map(c => c.trim())
-              .filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
-
-            if (!inTable) {
-              inTable = true;
-              tableHtml = '<div class="cog-table-wrapper"><table class="cog-msg-table">';
-              tableHtml += '<thead><tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
-            } else {
-              tableHtml += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
-            }
-          } else {
-            if (inTable) {
-              inTable = false;
-              tableHtml += '</tbody></table></div>';
-              newLines.push(tableHtml);
-              tableHtml = '';
-            }
-            newLines.push(lines[i]);
-          }
-        }
-        
-        if (inTable) {
-          tableHtml += '</tbody></table></div>';
-          newLines.push(tableHtml);
-        }
-        return newLines.join('\n');
-      }
-
-      /**
-       * Convert a plain text bot reply into safe HTML.
-       */
-      function renderMessage(raw) {
-        // 1. Escape HTML (XSS safety)
-        let t = raw
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;');
-
-        // 2. Convert escaped <br> tags back to actual HTML line breaks
-        t = t.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
-
-        // 3. Parse markdown tables
-        t = parseMarkdownTables(t);
-        
-          // 4. Convert Markdown headings (lines starting with #) to HTML headings
-          t = t.split('\n').map(line => {
-            const m = line.match(/^(#{1,6})\s+(.*)$/);
-            if (m) {
-              const level = Math.min(6, m[1].length);
-              return `<h${level}>${m[2].trim()}</h${level}>`;
-            }
-            return line;
-          }).join('\n');
-
-        // 4. Helper: pick button label based on URL
-        function linkBtn(url) {
-          let cleanUrl = (url || '').trim();
-          // Clean trailing parenthesis if it was captured from Markdown wrapping
-          if (cleanUrl.endsWith(')') && !cleanUrl.includes('(')) {
-            cleanUrl = cleanUrl.slice(0, -1);
-          }
-          cleanUrl = cleanUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
-
-          const decoded = decodeURIComponent(cleanUrl);
-          if (/calendly\.com/i.test(decoded)) {
-            return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a 30-minute meeting</button>`;
-          }
-          if (/calendly/i.test(decoded)) {
-            return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a session</button>`;
-          }
-          try {
-            const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
-            return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 ${host}</a>`;
-          } catch {
-            return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 Open link</a>`;
-          }
-        }
-
-        // 5. Replace markdown-wrapped URLs: **URL** or *URL*
-        t = t.replace(/\*\*(https?:\/\/[^\s*&]+)\*\*/g, (_, url) => linkBtn(url));
-        t = t.replace(/\*(https?:\/\/[^\s*&]+)\*/g,   (_, url) => linkBtn(url));
-
-        // 6. Replace remaining bare URLs (not already inside an href or onclick)
-        t = t.replace(/(^|[^"=>])(https?:\/\/[^\s<&]+)/g, (match, pre, url) => {
-          return pre + linkBtn(url);
-        });
-
-        // 5. Bold **text** and italic *text*
-        t = t.replace(/\*\*([^*<]+)\*\*/g, '<strong>$1</strong>');
-        t = t.replace(/\*([^*<]+)\*/g,   '<em>$1</em>');
-
-        // 6. Newlines → line breaks
-        t = t.replace(/\n/g, '<br>');
-
-        return t;
-      }
-
-      function addMessage(text, who) {
-        // Remove typing indicator from DOM temporarily
-        typing.remove();
-
-        const div = document.createElement('div');
-        div.className = 'cog-msg ' + who;
-        // Bot messages: render markdown + links; user messages: plain text (safe)
-        if (who === 'bot') {
-          div.innerHTML = renderMessage(text);
-        } else {
-          div.textContent = text; // keep user input as plain text (XSS safe)
-        }
-        messages.appendChild(div);
-
-        // Re-append typing indicator so it stays at the bottom
-        messages.appendChild(typing);
-        messages.scrollTop = messages.scrollHeight;
-      }
-
-      function showTyping() {
-        typing.classList.add('show');
-        messages.scrollTop = messages.scrollHeight;
-      }
-      function hideTyping() {
-        typing.classList.remove('show');
-      }
-
-      // ── Send on Enter / click ─────────────────────────────────────
-      sendBtn.addEventListener('click', sendCogMessage);
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Enter' && !e.shiftKey) {
-          e.preventDefault();
+    function renderSuggestions(list) {
+      suggestionsContainer.innerHTML = '';
+      list.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'cog-suggest-chip';
+        btn.textContent = item.label;
+        btn.onclick = () => {
+          input.value = item.query;
           sendCogMessage();
-        }
+        };
+        suggestionsContainer.appendChild(btn);
       });
+    }
 
-      // ── Core send function (parses n8n streaming response) ────────
-      async function sendCogMessage() {
-        const text = input.value.trim();
-        if (!text) return;
+    // Define Calendly popup globally to intercept and make sure it opens correctly
+    window.openCalendlyPopup = function (url) {
+      let targetUrl = (url || '').trim();
+      // Clean trailing parenthesis if it was captured from Markdown wrapping
+      if (targetUrl.endsWith(')') && !targetUrl.includes('(')) {
+        targetUrl = targetUrl.slice(0, -1);
+      }
+      targetUrl = targetUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
 
-        addMessage(text, 'user');
-        input.value = '';
-        showTyping();
+      // Fallback to verified booking URL if needed
+      if (!targetUrl || !targetUrl.includes('calendly.com')) {
+        targetUrl = 'https://calendly.com/mudasirali-cognaratraining/30min';
+      }
+      if (window.Calendly) {
+        window.Calendly.initPopupWidget({ url: targetUrl });
+      } else {
+        window.open(targetUrl, '_blank');
+      }
+    };
 
-        try {
-          const response = await fetch(COG_WEBHOOK, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              chatInput: text,
-              sessionId: cogSessionId,
-              action: 'sendMessage'
-            })
-          });
+    // ── Open / Close ──────────────────────────────────────────────
+    function openChat() {
+      isOpen = true;
+      window_.classList.add('open');
+      toggle.classList.add('is-open');
+      input.focus();
+    }
+    function closeChat() {
+      isOpen = false;
+      window_.classList.remove('open');
+      toggle.classList.remove('is-open');
+    }
 
-          const rawText = await response.text();
-          hideTyping();
+    toggle.addEventListener('click', () => isOpen ? closeChat() : openChat());
 
-          // Parse n8n streaming format
-          let finalReply = '';
+    if (closeBtn) closeBtn.addEventListener('click', closeChat);
 
-          // Try direct JSON first
-          try {
-            const json = JSON.parse(rawText);
-            finalReply = json.output
-              || json.text
-              || json.message
-              || json.response
-              || '';
-          } catch {
-            // Handle newline-delimited streaming chunks
-            const lines = rawText.split('\n').filter(l => l.trim());
-            for (const line of lines) {
-              try {
-                const chunk = JSON.parse(line);
-                // Only grab "item" type chunks which contain actual text
-                if (chunk.type === 'item' && chunk.content) {
-                  finalReply += chunk.content;
-                }
-                // Also check for final message type
-                if (chunk.type === 'message' && chunk.content) {
-                  finalReply = chunk.content;
-                }
-              } catch {
-                // skip unparseable lines
-              }
-            }
-          }
+    // ── Welcome messages on first open ───────────────────────────
+    let welcomed = false;
+    toggle.addEventListener('click', () => {
+      if (isOpen && !welcomed) {
+        welcomed = true;
+        renderSuggestions(INITIAL_SUGGESTIONS);
+        setTimeout(() => addMessage('Hi there! 👋 Welcome to Cognara Training!', 'bot'), 200);
+        setTimeout(() => addMessage('Ask me about our courses or book a session!', 'bot'), 700);
+      }
+    });
 
-          // Fallback if still empty
-          if (!finalReply) {
-            finalReply = 'Thanks for your message! How can I help you further?';
-          }
+    // ── Helpers ───────────────────────────────────────────────────
 
-          addMessage(finalReply.trim(), 'bot');
+    function parseMarkdownTables(text) {
+      const lines = text.split('\n');
+      let inTable = false;
+      let tableHtml = '';
+      const newLines = [];
 
-          // Auto-adjust suggestion chips based on bot response content
-          const replyLower = finalReply.toLowerCase();
-          if (replyLower.includes('which course') || replyLower.includes('courses you’re') || replyLower.includes('courses you\'re') || replyLower.includes('program you’d like') || replyLower.includes('program you\'d like')) {
-            renderSuggestions(COURSE_SUGGESTIONS);
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i].trim();
+
+        const isSeparator = /^[:\s|-]+$/.test(line) && line.includes('-');
+        const isRow = line.startsWith('|') && line.endsWith('|');
+
+        if (isRow) {
+          if (isSeparator) continue;
+
+          const cells = line.split('|')
+            .map(c => c.trim())
+            .filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
+
+          if (!inTable) {
+            inTable = true;
+            tableHtml = '<div class="cog-table-wrapper"><table class="cog-msg-table">';
+            tableHtml += '<thead><tr>' + cells.map(c => `<th>${c}</th>`).join('') + '</tr></thead><tbody>';
           } else {
-            renderSuggestions(INITIAL_SUGGESTIONS);
+            tableHtml += '<tr>' + cells.map(c => `<td>${c}</td>`).join('') + '</tr>';
           }
-
-        } catch (error) {
-          hideTyping();
-          addMessage(
-            'Sorry, I am having trouble connecting. Please try again!',
-            'bot'
-          );
+        } else {
+          if (inTable) {
+            inTable = false;
+            tableHtml += '</tbody></table></div>';
+            newLines.push(tableHtml);
+            tableHtml = '';
+          }
+          newLines.push(lines[i]);
         }
       }
-    </script>
+
+      if (inTable) {
+        tableHtml += '</tbody></table></div>';
+        newLines.push(tableHtml);
+      }
+      return newLines.join('\n');
+    }
+
+    /**
+     * Convert a plain text bot reply into safe HTML.
+     */
+    function renderMessage(raw) {
+      // 1. Escape HTML (XSS safety)
+      let t = raw
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+
+      // 2. Convert escaped <br> tags back to actual HTML line breaks
+      t = t.replace(/&lt;br\s*\/?&gt;/gi, '<br>');
+
+      // 3. Parse markdown tables
+      t = parseMarkdownTables(t);
+
+      // 4. Convert Markdown headings (lines starting with #) to HTML headings
+      t = t.split('\n').map(line => {
+        const m = line.match(/^(#{1,6})\s+(.*)$/);
+        if (m) {
+          const level = Math.min(6, m[1].length);
+          return `<h${level}>${m[2].trim()}</h${level}>`;
+        }
+        return line;
+      }).join('\n');
+
+      // 4. Helper: pick button label based on URL
+      function linkBtn(url) {
+        let cleanUrl = (url || '').trim();
+        // Clean trailing parenthesis if it was captured from Markdown wrapping
+        if (cleanUrl.endsWith(')') && !cleanUrl.includes('(')) {
+          cleanUrl = cleanUrl.slice(0, -1);
+        }
+        cleanUrl = cleanUrl.replace(/[\)\}\]\*]+$/, '').replace(/^[\(\{\[]+/, '').trim();
+
+        const decoded = decodeURIComponent(cleanUrl);
+        if (/calendly\.com/i.test(decoded)) {
+          return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a 30-minute meeting</button>`;
+        }
+        if (/calendly/i.test(decoded)) {
+          return `<button onclick="openCalendlyPopup('${cleanUrl}')" class="cog-link-btn" style="border:none;cursor:pointer;">📅 Book a session</button>`;
+        }
+        try {
+          const host = new URL(cleanUrl).hostname.replace(/^www\./, '');
+          return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 ${host}</a>`;
+        } catch {
+          return `<a href="${cleanUrl}" target="_blank" rel="noopener noreferrer" class="cog-link-btn">🔗 Open link</a>`;
+        }
+      }
+
+      // 5. Replace markdown-wrapped URLs: **URL** or *URL*
+      t = t.replace(/\*\*(https?:\/\/[^\s*&]+)\*\*/g, (_, url) => linkBtn(url));
+      t = t.replace(/\*(https?:\/\/[^\s*&]+)\*/g, (_, url) => linkBtn(url));
+
+      // 6. Replace remaining bare URLs (not already inside an href or onclick)
+      t = t.replace(/(^|[^"=>])(https?:\/\/[^\s<&]+)/g, (match, pre, url) => {
+        return pre + linkBtn(url);
+      });
+
+      // 5. Bold **text** and italic *text*
+      t = t.replace(/\*\*([^*<]+)\*\*/g, '<strong>$1</strong>');
+      t = t.replace(/\*([^*<]+)\*/g, '<em>$1</em>');
+
+      // 6. Newlines → line breaks
+      t = t.replace(/\n/g, '<br>');
+
+      return t;
+    }
+
+    function addMessage(text, who) {
+      // Remove typing indicator from DOM temporarily
+      typing.remove();
+
+      const div = document.createElement('div');
+      div.className = 'cog-msg ' + who;
+      // Bot messages: render markdown + links; user messages: plain text (safe)
+      if (who === 'bot') {
+        div.innerHTML = renderMessage(text);
+      } else {
+        div.textContent = text; // keep user input as plain text (XSS safe)
+      }
+      messages.appendChild(div);
+
+      // Re-append typing indicator so it stays at the bottom
+      messages.appendChild(typing);
+      messages.scrollTop = messages.scrollHeight;
+    }
+
+    function showTyping() {
+      typing.classList.add('show');
+      messages.scrollTop = messages.scrollHeight;
+    }
+    function hideTyping() {
+      typing.classList.remove('show');
+    }
+
+    // ── Send on Enter / click ─────────────────────────────────────
+    sendBtn.addEventListener('click', sendCogMessage);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendCogMessage();
+      }
+    });
+
+    // ── Core send function (parses n8n streaming response) ────────
+    async function sendCogMessage() {
+      const text = input.value.trim();
+      if (!text) return;
+
+      addMessage(text, 'user');
+      input.value = '';
+      showTyping();
+
+      try {
+        const response = await fetch(COG_WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chatInput: text,
+            sessionId: cogSessionId,
+            action: 'sendMessage'
+          })
+        });
+
+        const rawText = await response.text();
+        hideTyping();
+
+        // Parse n8n streaming format
+        let finalReply = '';
+
+        // Try direct JSON first
+        try {
+          const json = JSON.parse(rawText);
+          finalReply = json.output
+            || json.text
+            || json.message
+            || json.response
+            || '';
+        } catch {
+          // Handle newline-delimited streaming chunks
+          const lines = rawText.split('\n').filter(l => l.trim());
+          for (const line of lines) {
+            try {
+              const chunk = JSON.parse(line);
+              // Only grab "item" type chunks which contain actual text
+              if (chunk.type === 'item' && chunk.content) {
+                finalReply += chunk.content;
+              }
+              // Also check for final message type
+              if (chunk.type === 'message' && chunk.content) {
+                finalReply = chunk.content;
+              }
+            } catch {
+              // skip unparseable lines
+            }
+          }
+        }
+
+        // Fallback if still empty
+        if (!finalReply) {
+          finalReply = 'Thanks for your message! How can I help you further?';
+        }
+
+        addMessage(finalReply.trim(), 'bot');
+
+        // Auto-adjust suggestion chips based on bot response content
+        const replyLower = finalReply.toLowerCase();
+        if (replyLower.includes('which course') || replyLower.includes('courses you’re') || replyLower.includes('courses you\'re') || replyLower.includes('program you’d like') || replyLower.includes('program you\'d like')) {
+          renderSuggestions(COURSE_SUGGESTIONS);
+        } else {
+          renderSuggestions(INITIAL_SUGGESTIONS);
+        }
+
+      } catch (error) {
+        hideTyping();
+        addMessage(
+          'Sorry, I am having trouble connecting. Please try again!',
+          'bot'
+        );
+      }
+    }
+  </script>
 </body>
 
 </html>
