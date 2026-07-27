@@ -2,8 +2,11 @@ import React, { useEffect, useState, useRef } from 'react';
 import Navbar from '../Cognara_components/components/Header';
 import Footer from '../Cognara_components/components/Footer';
 import { Lightbulb, Users, Globe, Target, Heart } from 'lucide-react';
-import teamImage from '../assets/8fb4a9ae-63ac-409d-ac08-c2948b52e64a.jpg';
-
+import teamImage from '../assets/about_hero_team.png';
+import missionImage from '../assets/about_mission.png';
+import innovationImage from '../assets/about_innovation.png';
+import accessibilityImage from '../assets/about_accessibility.png';
+import socialImpactImage from '../assets/about_social_impact.png';
 export default function AboutPage() {
   const [isVisible, setIsVisible] = useState(false);
   const [missionVisible, setMissionVisible] = useState(false);
@@ -162,7 +165,7 @@ export default function AboutPage() {
               <div className="order-2 lg:order-1">
                 <div className="relative rounded-2xl overflow-hidden shadow-xl">
                   <img 
-                    src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80" 
+                    src={missionImage} 
                     alt="Team mission" 
                     className="w-full h-[350px] object-cover"
                   />
@@ -212,7 +215,7 @@ export default function AboutPage() {
               <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-200`}>
                 <div className="relative mb-6">
                   <img 
-                    src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&q=80" 
+                    src={innovationImage} 
                     alt="Innovation in technology" 
                     className="w-full h-48 object-cover rounded-xl"
                   />
@@ -240,7 +243,7 @@ export default function AboutPage() {
               <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-400`}>
                 <div className="relative mb-6">
                   <img 
-                    src="https://images.unsplash.com/photo-1529070538774-1843cb3265df?w=600&q=80" 
+                    src={accessibilityImage} 
                     alt="Accessibility and inclusion" 
                     className="w-full h-48 object-cover rounded-xl"
                   />
@@ -268,7 +271,7 @@ export default function AboutPage() {
               <div className={`bg-white rounded-2xl p-8 shadow-lg border border-gray-100 hover:border-[#3793BE] hover:shadow-2xl transition-all duration-500 ${valuesVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'} delay-600`}>
                 <div className="relative mb-6">
                   <img 
-                    src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?w=600&q=80" 
+                    src={socialImpactImage} 
                     alt="Global social impact" 
                     className="w-full h-48 object-cover rounded-xl"
                   />

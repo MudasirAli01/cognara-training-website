@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function Section_One() {
   const [isVisible, setIsVisible] = useState(false);
@@ -53,13 +54,8 @@ export default function Section_One() {
                Cognara Training helps businesses and professionals grow through expert legal knowledge, immersive workplace learning, and inclusive services. We combine our expertise in Industrial Relations with emerging technology to create Corporate Training that is accessible, engaging, and effective.
             </p>
             <div className="mt-10 sm:mt-12 flex flex-wrap gap-4 justify-center lg:justify-start items-center">
-              <button 
-                onClick={() => {
-                  const servicesSection = document.getElementById('services');
-                  if (servicesSection) {
-                    servicesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                  }
-                }}
+              <Link 
+                to="/contact"
                 className="bg-[#3793BE] text-white px-8 py-4 rounded-lg font-semibold shadow-lg hover:bg-[#2d7aa0] hover:scale-105 transition-all duration-300"
                 style={{ 
                   fontSize: 'clamp(16px, 2vw, 18px)',
@@ -67,7 +63,7 @@ export default function Section_One() {
                 }}
               >
                 Get Started
-              </button>
+              </Link>
               
               <button 
                 onClick={() => {

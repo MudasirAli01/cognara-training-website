@@ -29,7 +29,7 @@ const ConsultingServicesPage = () => {
         "Brand guidelines documentation"
       ],
       color: "from-[#3793BE] to-[#2d7aa0]",
-      image: "https://images.unsplash.com/photo-1626785774573-4b799315345d?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1561070791-2526d30994b5?w=800&q=80"
     },
     {
       icon: <Video className="w-8 h-8" />,
@@ -43,7 +43,7 @@ const ConsultingServicesPage = () => {
         "Unlimited viewing rights"
       ],
       color: "from-[#5BA8D0] to-[#3793BE]",
-      image: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1536240478700-b869070f9279?w=800&q=80"
     },
     {
       icon: <Package className="w-8 h-8" />,
@@ -57,7 +57,7 @@ const ConsultingServicesPage = () => {
         "Complete brand package"
       ],
       color: "from-[#7DCEF0] to-[#5BA8D0]",
-      image: "https://images.unsplash.com/photo-1609921212029-bb5a28e60960?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80"
     },
     {
       icon: <Globe className="w-8 h-8" />,
@@ -71,7 +71,7 @@ const ConsultingServicesPage = () => {
         "Content management training"
       ],
       color: "from-[#36608F] to-[#3793BE]",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=800&q=80"
     },
     {
       icon: <Lightbulb className="w-8 h-8" />,
@@ -85,7 +85,7 @@ const ConsultingServicesPage = () => {
         "Downloadable resources"
       ],
       color: "from-[#3793BE] to-[#36608F]",
-      image: "https://images.unsplash.com/photo-1535378620166-273708d44e4c?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=800&q=80"
     }
   ];
 

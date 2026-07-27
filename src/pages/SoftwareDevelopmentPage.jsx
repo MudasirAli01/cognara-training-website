@@ -29,7 +29,7 @@ const SoftwareDevelopmentPage = () => {
         "Real-time updates and monitoring"
       ],
       color: "from-[#3793BE] to-[#2d7aa0]",
-      image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1504868584819-f8e8b4b6d7e3?w=800&q=80"
     },
     {
       icon: <Layers className="w-8 h-8" />,
@@ -43,7 +43,7 @@ const SoftwareDevelopmentPage = () => {
         "VR/AR Training - Safe, simulated environments for job training"
       ],
       color: "from-[#5BA8D0] to-[#3793BE]",
-      image: "https://images.unsplash.com/photo-1617802690992-15d93263d3a9?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1592478411213-6153e4ebc07d?w=800&q=80"
     }
   ];
 

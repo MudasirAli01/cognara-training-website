@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { BookOpen, Users, Brain, Zap, CheckCircle, ArrowRight, Sparkles } from 'lucide-react';
 import Header from '../Cognara_components/components/Header';
 import Footer from '../Cognara_components/components/Footer';
+import trainingContractLaw from '../assets/training_contract_law.png';
 
 const TrainingProgramsPage = () => {
   const [isLoading, setIsLoading] = useState(true);
@@ -30,7 +31,7 @@ const TrainingProgramsPage = () => {
         "Breach of contract and remedies"
       ],
       color: "from-[#3793BE] to-[#2d7aa0]",
-      image: "https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=800&q=80"
+      image: trainingContractLaw
     },
     {
       icon: <Users className="w-8 h-8" />,
@@ -44,7 +45,7 @@ const TrainingProgramsPage = () => {
         "Compliance and best practices"
       ],
       color: "from-[#5BA8D0] to-[#3793BE]",
-      image: "https://images.unsplash.com/photo-1521737711867-e3b97375f902?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&q=80"
     },
     {
       icon: <Brain className="w-8 h-8" />,
@@ -57,7 +58,7 @@ const TrainingProgramsPage = () => {
         "Getting more done in less time"
       ],
       color: "from-[#6BBDE0] to-[#3793BE]",
-      image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?w=800&q=80"
     },
     {
       icon: <Zap className="w-8 h-8" />,
@@ -71,7 +72,7 @@ const TrainingProgramsPage = () => {
         "Future-proofing your workforce"
       ],
       color: "from-[#7DCEF0] to-[#5BA8D0]",
-      image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80"
+      image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=800&q=80"
     }
   ];
 
